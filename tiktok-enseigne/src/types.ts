@@ -96,3 +96,34 @@ export type EtapesData = {
   sources: { label: string; url: string }[];
   scenes: EtapeScene[];
 };
+
+/* ---------- Format « reel » (vrais plans + vraie voix + sous-titres mot à mot) ---------- */
+export type ReelShot = { at: number; src: string; from: number; zoom?: number };
+export type ReelChip = { at: number; value: string; caption: string };
+export type ReelWord = { text: string; start: number; end: number };
+
+export type ReelData = {
+  format: "reel";
+  slug: string;
+  sujet: string;
+  series?: string;
+  episode?: number;
+  /** Accélération de la voix (1.12 = +12 %, hauteur conservée). */
+  tempo?: number;
+  music?: boolean;
+  hook: { title: string; kicker: string };
+  /** `at` en secondes dans la voix d'origine (avant accélération). */
+  shots: ReelShot[];
+  chips?: ReelChip[];
+  post: { caption: string; hashtags: string[] };
+  sources: { label: string; url: string }[];
+  credits?: string[];
+};
+
+export type ReelTiming = {
+  total: number;
+  scenes: { id: string; start: number; end: number }[];
+  words: ReelWord[];
+  shots: ReelShot[];
+  chips: ReelChip[];
+};

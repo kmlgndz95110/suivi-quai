@@ -37,3 +37,11 @@ Total visé : **30-40 s**, une nouvelle image toutes les 2-4 s.
 - `chip.value` ≤ 14 caractères (« 1 414 °C », « 300 mm », « +10 »), `chip.caption` court.
 - Finale : 3 phrases (bravo, fait réel, « Prochain défi ? Dis-le en commentaire. »), `subtitle` et `question` obligatoires.
 - Le validateur (`scripts/validate.mjs`) refuse un JSON hors de ces règles.
+
+## Variante « reel » (recommandée : rendu réel, pas « effet IA ») — exemple `src/data/puce-reel.json`
+1. Script voix (même structure hook → « Étape un : … » → « Bravo ! … Prochain défi ? Dis-le en commentaire. »).
+2. Voix : ElevenLabs `creative_generate_speech`, modèle `eleven_v4`, voix Hugo `3Tp5mYhT9wrfnry9pzvV`. Télécharger le mp3 dans `public/voice/<slug>/voice.mp3` et écrire `words.json` ({ words: [{text,start,end}] }) à partir des `words` renvoyés par `creative_get_flow_run_status`.
+3. Plans : `vidiq_find_broll` (1 crédit/recherche ; requêtes anglaises précises, sans filtre portrait pour plus de choix), télécharger dans `public/broll/<slug>/` (non versionné), vérifier une image par clip, puis lister `shots` ({at, src, from, zoom?}, `at` en secondes de la voix d'origine) : 1 plan toutes les 1,5-3 s, coupes irrégulières, dernier plan = premier (boucle).
+4. `chips` : chiffre clé affiché quand la voix le dit. `tempo` : 1.1-1.15 pour viser ≤ 43 s.
+5. `npm run render -- <slug>` (scripts/reel.mjs → musique → rendu → -14 LUFS → contrôle). Créditer les vidéastes Pexels (`credits`).
+Hôtes réseau nécessaires : `videos.pexels.com`, `elevenlabsusercontent.com`.

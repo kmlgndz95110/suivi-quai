@@ -329,7 +329,7 @@ if (slug) {
   const data = JSON.parse(readFileSync(join(root, "src", "data", `${slug}.json`), "utf8"));
   const timingPath = join(root, "public", "voice", slug, "timing.json");
   const sections = existsSync(timingPath) ? JSON.parse(readFileSync(timingPath, "utf8")).scenes : FALLBACK_SECTIONS;
-  const mood = data.format === "etapes" ? "build" : data.angle === "domination" ? "domination" : "crise";
+  const mood = data.format === "etapes" || data.format === "reel" ? "build" : data.angle === "domination" ? "domination" : "crise";
   const name = `music-${slug}.wav`;
   if (existsSync(join(OUT, name))) unlinkSync(join(OUT, name)); // toujours régénérée : suit le minutage
   writeWav(name, music(mood, sections));

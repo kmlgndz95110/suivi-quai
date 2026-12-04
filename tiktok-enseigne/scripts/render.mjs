@@ -15,9 +15,15 @@ const run = (cmd, args, env = process.env) => {
 };
 const capture = (cmd, args) => spawnSync(cmd, args, { encoding: "utf8" });
 
-run("node", ["scripts/validate.mjs", slug]);
+const isReel = JSON.parse(readFileSync(`src/data/${slug}.json`, "utf8")).format === "reel";
+if (isReel) {
+  // Format reel : voix ElevenLabs déjà téléchargée (voice.mp3 + words.json) → accélération + minutage.
+  run("node", ["scripts/reel.mjs", slug]);
+} else run("node", ["scripts/validate.mjs", slug]);
 
-if (existsSync(".models/kokoro-v1.0.int8.onnx")) {
+if (isReel) {
+  // pas de synthèse locale
+} else if (existsSync(".models/kokoro-v1.0.int8.onnx")) {
   run("python3", ["scripts/voice.py", slug]);
 } else {
   console.warn("⚠ Pas de voix off : lancer `npm run setup-voice` (sinon minutage fixe 45 s).");
@@ -72,6 +78,7 @@ const kit = [
   `Miniature : out/${slug}-cover.jpg (ou choisir l'image à ${(hookEnd - 0.2).toFixed(1)} s)`,
   "Épingler un commentaire qui relance la question finale.",
   "Activer l'étiquette « contenu généré par IA » (voix de synthèse).",
+  ...(data.credits ? ["", "— Crédits —", ...data.credits] : []),
   "",
   "— Sources —",
   ...data.sources.map((s) => `${s.label} : ${s.url}`),

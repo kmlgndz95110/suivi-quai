@@ -1,0 +1,53 @@
+{
+  "format": "reel",
+  "slug": "puce-reel",
+  "sujet": "une puce électronique",
+  "series": "CONSTRUIS-LE",
+  "episode": 1,
+  "tempo": 1.12,
+  "hook": { "title": "Du **sable** ➜ une puce", "kicker": "EN 8 ÉTAPES" },
+  "shots": [
+    { "at": 0, "src": "phone.mp4", "from": 1 },
+    { "at": 1.88, "src": "sandhand.mp4", "from": 0 },
+    { "at": 3.3, "src": "cpu.mp4", "from": 2 },
+    { "at": 5.7, "src": "sandsea.mp4", "from": 1 },
+    { "at": 8.55, "src": "sandsea.mp4", "from": 5, "zoom": 1.35 },
+    { "at": 9.95, "src": "clean.mp4", "from": 1 },
+    { "at": 11.8, "src": "lab.mp4", "from": 2 },
+    { "at": 13.6, "src": "steel2.mp4", "from": 1 },
+    { "at": 16.3, "src": "forge.mp4", "from": 2 },
+    { "at": 18.9, "src": "fab.mp4", "from": 2 },
+    { "at": 22.4, "src": "reflect.mp4", "from": 6 },
+    { "at": 23.55, "src": "laser.mp4", "from": 5 },
+    { "at": 25.6, "src": "fab2.mp4", "from": 3 },
+    { "at": 27.55, "src": "circuit3d.mp4", "from": 5 },
+    { "at": 30.8, "src": "cpu.mp4", "from": 10 },
+    { "at": 32.2, "src": "wires.mp4", "from": 2 },
+    { "at": 34.5, "src": "board.mp4", "from": 5 },
+    { "at": 36.45, "src": "robot2.mp4", "from": 1 },
+    { "at": 38.3, "src": "socket.mp4", "from": 2 },
+    { "at": 40.2, "src": "cpuhand.mp4", "from": 1 },
+    { "at": 42.95, "src": "phone2.mp4", "from": 2 },
+    { "at": 45.1, "src": "phone.mp4", "from": 1 }
+  ],
+  "chips": [
+    { "at": 12.28, "value": "≈ 100 %", "caption": "SILICIUM PUR" },
+    { "at": 15.76, "value": "1 400 °C", "caption": "POUR LE FONDRE" },
+    { "at": 21.12, "value": "< 1 mm", "caption": "PAR TRANCHE" },
+    { "at": 29.32, "value": "MILLIARDS", "caption": "DE TRANSISTORS" },
+    { "at": 44.0, "value": "≈ 3 MOIS", "caption": "DE FABRICATION" }
+  ],
+  "post": {
+    "caption": "Ton téléphone est fait avec du sable 🤯 8 étapes pour fabriquer une puce. Prochain défi ? 👇",
+    "hashtags": ["#construisle", "#puce", "#semiconducteur", "#commentcestfait", "#apprendresurtiktok"]
+  },
+  "sources": [
+    { "label": "Wikipédia — Fabrication des dispositifs à semi-conducteurs", "url": "https://fr.wikipedia.org/wiki/Fabrication_des_dispositifs_%C3%A0_semi-conducteurs" },
+    { "label": "Wikipédia — Procédé de Czochralski (silicium fondu à 1 414 °C)", "url": "https://fr.wikipedia.org/wiki/Proc%C3%A9d%C3%A9_de_Czochralski" },
+    { "label": "Wikipédia — Wafer (tranches de 0,2 à 0,8 mm)", "url": "https://fr.wikipedia.org/wiki/Wafer" }
+  ],
+  "credits": [
+    "Voix : ElevenLabs (Hugo – Punchy French Creator)",
+    "Vidéos Pexels : Ali Alcántara, Jezzy Lex, Route4Design Agency, Jordi Casanovas, Bhavesh Mariyappa, Pavel Danilyuk, ArtHouse Studio, Tima Miroshnichenko, Usman AbdulrasheedGambo, Hanna Pad, Mk.II Media & Design, Soumya, Kelly (K), Joshua Malic, Sasha Poberailo, Mger Akopian"
+  ]
+}
