@@ -13,11 +13,11 @@ from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).resolve().parent.parent
 VOICE = "ff_siwis"
-SPEED = 1.25          # débit TikTok : rapide mais intelligible
+SPEED = 1.3           # débit TikTok : rapide mais intelligible
 GAP = 0.06            # silence entre deux phrases d'une scène (s)
 SCENE_TAIL = 0.12     # respiration en fin de scène (s)
-HOOK_LEAD = 0.10      # la voix démarre quasi immédiatement
-END_HOLD = 1.3       # tenue finale sur la question (s)
+HOOK_LEAD = 0.03      # la voix démarre dès la 1re image
+END_HOLD = 0.9       # fin courte : la vidéo reboucle vite (re-visionnages)
 TRIM_DB = -45
 TARGET_RMS_DB = -16   # voix bien devant la musique
 

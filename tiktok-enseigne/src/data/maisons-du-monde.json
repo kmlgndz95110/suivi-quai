@@ -1,0 +1,166 @@
+{
+  "slug": "maisons-du-monde",
+  "enseigne": "Maisons du Monde",
+  "angle": "crise",
+  "episode": 6,
+  "post": {
+    "caption": "406 millions de pertes en un an 😳 Maisons du Monde peut-il encore s'en sortir ?",
+    "hashtags": [
+      "#maisonsdumonde",
+      "#deco",
+      "#commerce",
+      "#histoiredenseigne",
+      "#apprendresurtiktok"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Ouest-France — Rhinov placé en redressement judiciaire",
+      "url": "https://www.ouest-france.fr/economie/commerce/info-ouest-france-le-service-deco-en-ligne-de-maisons-du-monde-rhinov-place-en-redressement-judiciaire-484e6dce-ef27-11f1-a017-cdc15e202018"
+    },
+    {
+      "label": "Euronext — Refinancement du groupe Maisons du Monde (19/06/2026)",
+      "url": "https://live.euronext.com/en/products/equities/company-news/2026-06-19-refinancing-maisons-du-monde-group"
+    },
+    {
+      "label": "Le Journal des Entreprises — 406 M€ de pertes",
+      "url": "https://www.lejournaldesentreprises.com/article/affichant-406-millions-deuros-de-pertes-maisons-du-monde-pourrait-passer-sous-pavillon-britannique-2145213"
+    },
+    {
+      "label": "RetailDetail — Plan de sauvetage finalisé",
+      "url": "https://www.retaildetail.eu/news/home/maisons-du-monde-begins-a-new-chapter-after-completing-its-rescue-plan/"
+    },
+    {
+      "label": "Avvenire — La concurrence low cost chinoise",
+      "url": "https://www.avvenire.it/economia/dietro-la-crisi-di-maisons-du-monde_109954"
+    },
+    {
+      "label": "Wikipedia — Maisons du Monde",
+      "url": "https://en.wikipedia.org/wiki/Maisons_du_Monde"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "Dossier choc",
+      "title": "Maisons du Monde dans la **tourmente**",
+      "tone": "crise",
+      "blocks": [
+        {
+          "type": "stat",
+          "value": 406,
+          "suffix": "M€",
+          "caption": "de perte nette en 2025"
+        }
+      ],
+      "voice": [
+        "Maisons du Monde est dans la tourmente.",
+        "406 millions de pertes en un an."
+      ]
+    },
+    {
+      "id": "origine",
+      "label": "Origine",
+      "title": "1990 : Xavier Marie lance **Maisons du Monde**",
+      "tone": "succes",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "Le concept",
+          "text": "Meubles et déco inspirés du monde entier, à prix accessibles"
+        }
+      ],
+      "voice": [
+        "En 1990, Xavier Marie lance Maisons du Monde.",
+        "Le concept : des meubles et de la déco inspirés du monde entier."
+      ]
+    },
+    {
+      "id": "tournant",
+      "label": "Le tournant",
+      "title": "Immobilier en panne, **low cost** en embuscade",
+      "tone": "tournant",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "Immobilier",
+          "text": "Moins de ventes de logements, moins d'achats de meubles"
+        },
+        {
+          "type": "fact",
+          "tone": "crise",
+          "tag": "Concurrence",
+          "text": "La déco low cost venue de Chine grignote le marché"
+        }
+      ],
+      "voice": [
+        "Puis tout se grippe.",
+        "Le marché immobilier ralentit, et les achats de meubles avec.",
+        "Et la déco low cost venue de Chine grignote le marché."
+      ]
+    },
+    {
+      "id": "denouement",
+      "label": "La crise",
+      "title": "Sauvé par des **fonds britanniques**… mais",
+      "tone": "crise",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "year": "JUIN 2026",
+              "text": "Les fonds Alteri et Eicos prennent le contrôle",
+              "tone": "tournant"
+            },
+            {
+              "year": "DÉC. 2026",
+              "text": "Rhinov, sa filiale déco en ligne, en redressement",
+              "tone": "crise"
+            },
+            {
+              "year": "FIN 2026",
+              "text": "Trois petits magasins ferment dans l'Ouest",
+              "tone": "crise"
+            }
+          ]
+        },
+        {
+          "type": "stat",
+          "value": 33,
+          "suffix": "M€",
+          "tone": "tournant",
+          "caption": "injectés par les fonds pour relancer l'enseigne"
+        }
+      ],
+      "voice": [
+        "Juin 2026 : deux fonds britanniques prennent le contrôle.",
+        "Mais Rhinov part en redressement, et trois magasins ferment.",
+        "33 millions injectés pour relancer."
+      ]
+    },
+    {
+      "id": "bilan",
+      "label": "Bilan",
+      "title": "Les magasins **tiennent**, le groupe tangue",
+      "tone": "neutre",
+      "blocks": [
+        {
+          "type": "fact",
+          "tone": "succes",
+          "tag": "Signal positif",
+          "text": "Ventes en magasin quasi stables sur le trimestre"
+        },
+        {
+          "type": "question",
+          "text": "Tu achètes encore chez Maisons du Monde ?"
+        }
+      ],
+      "voice": [
+        "Pourtant, les magasins tiennent.",
+        "Les ventes en boutique sont quasi stables sur le trimestre.",
+        "Tu achètes encore chez Maisons du Monde ? Dis-le en commentaire."
+      ]
+    }
+  ]
+}

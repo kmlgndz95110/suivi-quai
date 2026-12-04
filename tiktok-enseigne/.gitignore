@@ -1,6 +1,8 @@
 node_modules/
 out/*
 !out/*.mp4
+!out/*-cover.jpg
+!out/*.txt
 .remotion/
 public/audio/
 .models/

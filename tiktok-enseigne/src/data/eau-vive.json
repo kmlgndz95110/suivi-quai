@@ -1,0 +1,151 @@
+{
+  "slug": "eau-vive",
+  "enseigne": "L'Eau Vive",
+  "angle": "crise",
+  "episode": 7,
+  "post": {
+    "caption": "Sauvée en 2024, de retour au tribunal en 2026 🌱 Le bio en magasin, c'est fini ?",
+    "hashtags": [
+      "#bio",
+      "#leauvive",
+      "#commerce",
+      "#histoiredenseigne",
+      "#apprendresurtiktok"
+    ]
+  },
+  "sources": [
+    {
+      "label": "ESSOR Isère — Pourquoi L'Eau Vive est de nouveau en redressement judiciaire",
+      "url": "https://mesinfos.fr/38320-brie-et-angonnes/isere-pourquoi-l-eau-vive-s-est-encore-placee-sous-la-protection-du-tribunal-de-commerce-344625.html"
+    },
+    {
+      "label": "Le Journal des Entreprises — L'Eau Vive en procédure de sauvegarde",
+      "url": "https://www.lejournaldesentreprises.com/breve/en-procedure-de-sauvegarde-lenseigne-de-magasins-bio-leau-vive-cherche-des-partenaires-financiers-2090742"
+    },
+    {
+      "label": "Bio Linéaires — L'Eau Vive en procédure de sauvegarde",
+      "url": "https://www.biolineaires.com/leau-vive-en-procedure-de-sauvegarde-nous-avons-bon-espoir-den-sortir-par-le-haut/"
+    },
+    {
+      "label": "Procédure Collective — L'Eau Vive en redressement",
+      "url": "https://www.procedurecollective.fr/actualites/23340/en-redressement-judiciaire-le-magasin-bio-leau-vive-est-menace-de-fermeture"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "Dossier choc",
+      "title": "Sauvée en 2024… le bio **rechute**",
+      "tone": "crise",
+      "blocks": [
+        {
+          "type": "stat",
+          "value": 39,
+          "caption": "magasins dans le réseau, l'enseigne retourne au tribunal"
+        }
+      ],
+      "voice": [
+        "Sauvée il y a deux ans, cette enseigne bio rechute.",
+        "Un réseau de 39 magasins, et retour au tribunal."
+      ]
+    },
+    {
+      "id": "origine",
+      "label": "Origine",
+      "title": "Un réseau **bio** des Alpes",
+      "tone": "succes",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "Le réseau",
+          "text": "Magasins en Auvergne-Rhône-Alpes, franchisés et un fournil en Isère"
+        }
+      ],
+      "voice": [
+        "L'Eau Vive, c'est un réseau bio ancré en Auvergne-Rhône-Alpes.",
+        "Des magasins, des franchisés, et même son propre fournil en Isère."
+      ]
+    },
+    {
+      "id": "tournant",
+      "label": "Le tournant",
+      "title": "Le bio **cale**, l'enseigne aussi",
+      "tone": "tournant",
+      "blocks": [
+        {
+          "type": "stat",
+          "value": 15,
+          "tone": "crise",
+          "caption": "magasins perdus depuis 2022"
+        },
+        {
+          "type": "fact",
+          "tone": "crise",
+          "tag": "2023",
+          "text": "Centrale d'achat en redressement, groupe en sauvegarde"
+        }
+      ],
+      "voice": [
+        "Puis le bio cale.",
+        "Une quinzaine de magasins perdus depuis 2022.",
+        "2023 : centrale d'achat en redressement, groupe en sauvegarde."
+      ]
+    },
+    {
+      "id": "denouement",
+      "label": "La rechute",
+      "title": "1er décembre : **retour au tribunal**",
+      "tone": "crise",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "year": "JUIN 2024",
+              "text": "Sortie de sauvegarde : l'enseigne est sauvée",
+              "tone": "succes"
+            },
+            {
+              "year": "DÉC. 2026",
+              "text": "Redressement judiciaire, tribunal de Grenoble",
+              "tone": "crise"
+            }
+          ]
+        },
+        {
+          "type": "fact",
+          "tone": "tournant",
+          "tag": "Hors procédure",
+          "text": "Les sept magasins affiliés ne sont pas concernés"
+        }
+      ],
+      "voice": [
+        "Sauf que l'histoire se répète.",
+        "Sauvée en juin 2024, redressement judiciaire le 1er décembre 2026.",
+        "Les sept affiliés sont épargnés."
+      ]
+    },
+    {
+      "id": "bilan",
+      "label": "Bilan",
+      "title": "Dernière carte : un **nouveau concept**",
+      "tone": "neutre",
+      "blocks": [
+        {
+          "type": "fact",
+          "tone": "tournant",
+          "text": "Un nouvel actionnaire majoritaire prépare de nouveaux magasins"
+        },
+        {
+          "type": "question",
+          "text": "Le bio en magasin, tu y crois encore ?"
+        }
+      ],
+      "voice": [
+        "Dernière carte : un nouveau concept.",
+        "Un nouvel actionnaire prépare de nouveaux magasins.",
+        "Le bio en magasin, tu y crois encore ? Dis-le en commentaire."
+      ]
+    }
+  ]
+}

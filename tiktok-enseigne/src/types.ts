@@ -48,6 +48,10 @@ export type EnseigneData = {
   angle: "crise" | "fermeture" | "domination";
   /** false pour couper la musique (bruitages conservés). */
   music?: boolean;
+  /** Numéro d'épisode de la série (affiché dans l'en-tête). */
+  episode?: number;
+  /** Kit de publication TikTok (out/<slug>.txt). */
+  post?: { caption: string; hashtags: string[] };
   sources: { label: string; url: string }[];
   scenes: SceneData[];
 };

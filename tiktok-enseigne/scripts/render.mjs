@@ -2,7 +2,7 @@
 // Usage : npm run render -- <slug>
 // Chaîne complète : validation → voix off → musique sur mesure → rendu → volume -14 LUFS → contrôle du son.
 import { spawnSync } from "node:child_process";
-import { existsSync, renameSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 
 const slug = process.argv[2];
 if (!slug) {
@@ -58,4 +58,24 @@ if (problems.length) {
   console.error(`✗ ${out} : ${problems.join(", ")}`);
   process.exit(1);
 }
+// Miniature (fin de l'accroche : titre + chiffre choc affichés) et kit de publication.
+const data = JSON.parse(readFileSync(`src/data/${slug}.json`, "utf8"));
+const timingPath = `public/voice/${slug}/timing.json`;
+const hookEnd = existsSync(timingPath) ? JSON.parse(readFileSync(timingPath, "utf8")).scenes[0].end : 4;
+run("npx", ["remotion", "still", "src/index.ts", slug, `out/${slug}-cover.jpg`, `--frame=${Math.max(0, Math.round(hookEnd * 30) - 6)}`, "--log=error"], env);
+const kit = [
+  `${data.post.caption}`,
+  "",
+  data.post.hashtags.join(" "),
+  "",
+  "— Publication —",
+  `Miniature : out/${slug}-cover.jpg (ou choisir l'image à ${(hookEnd - 0.2).toFixed(1)} s)`,
+  "Épingler un commentaire qui relance la question finale.",
+  "Activer l'étiquette « contenu généré par IA » (voix de synthèse).",
+  "",
+  "— Sources —",
+  ...data.sources.map((s) => `${s.label} : ${s.url}`),
+].join("\n");
+writeFileSync(`out/${slug}.txt`, kit + "\n");
 console.log(`\n✓ Vidéo : ${out} — ${duration.toFixed(1)} s, son OK (moyenne ${mean} dB)`);
+console.log(`✓ Miniature : out/${slug}-cover.jpg · Légende + hashtags : out/${slug}.txt`);

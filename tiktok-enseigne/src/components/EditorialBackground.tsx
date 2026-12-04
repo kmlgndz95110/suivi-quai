@@ -4,11 +4,15 @@ import { COLORS, FONTS, SAFE, VIDEO } from "../theme";
 
 const GRID = 60;
 
-export const EditorialBackground: React.FC<{ enseigne: string; timing: Timing }> = ({ enseigne, timing }) => {
+export const EditorialBackground: React.FC<{ enseigne: string; timing: Timing; episode?: number }> = ({
+  enseigne,
+  timing,
+  episode,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const intro = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp" });
+  const intro = 1; // visible dès la 1re image
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
@@ -55,7 +59,7 @@ export const EditorialBackground: React.FC<{ enseigne: string; timing: Timing }>
           paddingBottom: 12,
         }}
       >
-        <span>HISTOIRE D'ENSEIGNE</span>
+        <span>HISTOIRE D'ENSEIGNE{episode ? ` · ÉP. ${String(episode).padStart(2, "0")}` : ""}</span>
         <span style={{ backgroundColor: COLORS.ink, color: COLORS.bg, padding: "4px 12px" }}>
           {enseigne.toUpperCase()}
         </span>

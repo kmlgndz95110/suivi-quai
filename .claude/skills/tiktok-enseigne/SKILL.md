@@ -1,6 +1,6 @@
 ---
 name: tiktok-enseigne
-description: Génère une vidéo TikTok 9:16 (1080x1920, 30 fps, 25-35 s, MP4) avec voix off française, musique et bruitages, racontant l'histoire d'une enseigne (succès, tournant, crise/fermeture ou domination) avec Remotion, dans la direction artistique « Éditorial / Infographie Pop ». À utiliser dès qu'on demande une vidéo TikTok/Reels/Shorts sur une marque, un magasin, une chaîne ou une enseigne, ou sur l'actualité du commerce (« fais la vidéo sur Camaïeu », « TikTok sur la chute de Pimkie », « 3 vidéos sur l'actu des enseignes »).
+description: Génère une vidéo TikTok 9:16 (1080x1920, 30 fps, 25-30 s, MP4, prête à publier avec miniature + légende + hashtags) avec voix off française, musique et bruitages, racontant l'histoire d'une enseigne (succès, tournant, crise/fermeture ou domination) avec Remotion, dans la direction artistique « Éditorial / Infographie Pop ». À utiliser dès qu'on demande une vidéo TikTok/Reels/Shorts sur une marque, un magasin, une chaîne ou une enseigne, ou sur l'actualité du commerce (« fais la vidéo sur Camaïeu », « TikTok sur la chute de Pimkie », « 3 vidéos sur l'actu des enseignes »).
 ---
 
 # tiktok-enseigne
@@ -15,9 +15,10 @@ Le code (design, rythme, safe zones, animations, son) est **déjà fixé** : pou
 3. **Enregistrer** l'enseigne dans `src/data/index.ts` (import + ajout au tableau `ENSEIGNES`).
 4. **Rendre** : `cd tiktok-enseigne && npm run render -- <slug>` → `out/<slug>.mp4`.
    Chaîne automatique : validation → voix off → musique sur mesure → rendu → -14 LUFS → **contrôle du son** (échec si pas de piste audio, audio muet ou > 45 s).
-   Viser **25-35 s** au total ; si plus long, raccourcir les phrases `voice`.
+   Produit aussi `out/<slug>-cover.jpg` (miniature) et `out/<slug>.txt` (légende, hashtags, conseils, sources).
+   Viser **25-30 s** au total, accroche parlée ≤ 4 s ; si plus long, raccourcir les phrases `voice`.
 5. **Contrôler** une image par scène (fin de chaque scène, minutage dans `public/voice/<slug>/timing.json`) avec ffmpeg et la regarder : rien ne doit déborder.
-6. Livrer les MP4 un par un (SendUserFile) et lister les sources.
+6. Livrer chaque MP4 + son `out/<slug>.txt` un par un (SendUserFile) et lister les sources.
 
 Installation (1re fois) : `cd tiktok-enseigne && npm install && npm run setup-voice` (Kokoro TTS + voix française `ff_siwis` depuis GitHub, ~120 Mo dans `.models/`).
 Studio : `npm run dev`. Étapes isolées : `npm run voice -- <slug>`, `node scripts/audio.mjs <slug>`, `npm run validate -- <slug>`.
@@ -67,11 +68,22 @@ Haut 150 · bas 320 · droite 140 · gauche 60 → zone de contenu 880 px de lar
 `angle` : `crise` | `fermeture` | `domination`. Au moins une entrée dans `sources`.
 Sans voix off installée, repli automatique sur l'ancien minutage fixe de 45 s (`SCENE_TIMING`).
 
-## Écriture
-- Ton éditorial, phrases nominales et punchy, chiffres arrondis et datés.
+### Viralité (intégré au moteur — ne pas désactiver)
+- **1re image = titre de l'accroche déjà affiché** (jamais d'écran vide), punch-in + secousse sur le chiffre choc, voix dès 0 s.
+- Pulsation de l'image à chaque phrase, un nouvel élément visuel toutes les 1,5-3 s.
+- Fin courte (0,9 s après la question) : la vidéo reboucle vite → re-visionnages.
+- Série : `episode` affiché dans l'en-tête (« HISTOIRE D'ENSEIGNE · ÉP. 05 ») → incite à s'abonner. Incrémenter à chaque nouvelle vidéo.
+- `post` obligatoire : `caption` ≤ 150 car. (chiffre choc + question, 1-2 émojis), 3-6 `hashtags` (marque + `#commerce` + `#histoiredenseigne` + `#apprendresurtiktok`).
+
+## Écriture (pour la rétention)
+- **Accroche = chiffre ou contraste + teaser** : « 229 magasins. Et ce n'est que le début. », « Sauvée il y a deux ans… elle rechute. »
+- **Tutoyer** le spectateur, phrases de 4-10 mots, verbes forts (envahit, rechute, s'effondre, verrouille).
+- Relances entre scènes : « Puis… », « Sauf que… », « Mais… ».
+- Choisir des sujets d'actu **< 6 semaines**, ou une marque très connue ; alterner crises et succès.
+- Ton éditorial, chiffres arrondis et datés ; jamais de chiffre attribué à un périmètre plus large que la source.
 - Accroche = tension (« Le BHV rouvre… avec 120 millions de dettes »), pas de question dans le hook.
 - Question finale clivante mais ouverte (« Faut-il sauver le BHV ? »).
-- Le validateur refuse : ordre de scènes faux, > 2 blocs, > 12 mots à l'écran, voix mal découpée ou trop longue, symboles d'unités dans la voix, tone invalide, hook sans chiffre, bilan sans question, slug non enregistré, sources absentes.
+- Le validateur refuse : `post` absent ou invalide, ordre de scènes faux, > 2 blocs, > 12 mots à l'écran, voix mal découpée ou trop longue, symboles d'unités dans la voix, tone invalide, hook sans chiffre, bilan sans question, slug non enregistré, sources absentes.
 
 ## Fichiers clés
 `src/theme.ts` (tokens, safe zones, springs, volumes) · `src/types.ts` (schéma) · `src/timing.ts` · `src/scenes/Scene.tsx` · `src/components/*` · `scripts/voice.py` · `scripts/audio.mjs` · `scripts/validate.mjs` · `scripts/render.mjs`.

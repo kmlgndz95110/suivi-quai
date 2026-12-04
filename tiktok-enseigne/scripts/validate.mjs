@@ -54,6 +54,14 @@ for (const file of files) {
   if (!Array.isArray(d.sources) || d.sources.length === 0) err("au moins une source est requise");
   if (!registry.includes(`./${slug}.json`)) err(`non enregistré dans src/data/index.ts`);
 
+  if (d.episode !== undefined && !(Number.isInteger(d.episode) && d.episode > 0)) err("episode : entier > 0");
+  if (!d.post) err("post manquant (caption + hashtags pour la publication)");
+  else {
+    if (!d.post.caption || d.post.caption.length > 150) err("post.caption : 1 à 150 caractères");
+    const tags = d.post.hashtags ?? [];
+    if (tags.length < 3 || tags.length > 6) err("post.hashtags : 3 à 6 hashtags");
+    tags.forEach((t) => /^#[\p{L}\p{N}_]+$/u.test(t) || err(`post.hashtags : « ${t} » invalide`));
+  }
   const ids = (d.scenes ?? []).map((s) => s.id);
   if (JSON.stringify(ids) !== JSON.stringify(ORDER)) err(`scènes attendues dans l'ordre ${ORDER.join(" → ")}, reçu ${ids.join(" → ")}`);
 

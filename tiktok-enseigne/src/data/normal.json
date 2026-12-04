@@ -1,0 +1,159 @@
+{
+  "slug": "normal",
+  "enseigne": "Normal",
+  "angle": "domination",
+  "episode": 5,
+  "post": {
+    "caption": "229 magasins en 7 ans 🇩🇰 Normal veut 1000 magasins en France. Le nouvel Action ?",
+    "hashtags": [
+      "#normal",
+      "#commerce",
+      "#enseigne",
+      "#histoiredenseigne",
+      "#apprendresurtiktok"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Ouest-France — Normal ouvre à Quimper le 3 décembre 2026",
+      "url": "https://www.ouest-france.fr/bretagne/quimper-29000/cosmetiques-produits-menagers-alimentation-lenseigne-danoise-normal-ouvre-un-nouveau-magasin-en-finistere-le-3-decembre-8eb14f0c-e9aa-11f1-86c1-70195b4d2e52"
+    },
+    {
+      "label": "Wikipedia — Normal (retailer)",
+      "url": "https://en.wikipedia.org/wiki/Normal_(retailer)"
+    },
+    {
+      "label": "Le Journal des Entreprises — Normal à Metz",
+      "url": "https://www.lejournaldesentreprises.com/breve/lenseigne-danoise-normal-ouvre-un-nouveau-magasin-au-centre-muse-metz-2146895"
+    },
+    {
+      "label": "L'Express Franchise — Normal aux Atlantes (Tours)",
+      "url": "https://lexpress-franchise.com/actualites/ouverture-magasin-normal-atlantes-tours/"
+    },
+    {
+      "label": "Le Tribunal du Net — Normal vise 1000 magasins",
+      "url": "https://www.letribunaldunet.fr/shopping/normal-enseigne-danoise-ouvertures-france-2026.html"
+    },
+    {
+      "label": "LSA — Action, Maxi Zoo prospèrent",
+      "url": "https://www.lsa-conso.fr/decryptage-ces-enseignes-comme-action-et-maxi-zoo-qui-prosperent-quand-d-autres-ferment,464998"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "Dossier choc",
+      "title": "L'enseigne danoise qui **envahit** la France",
+      "tone": "succes",
+      "blocks": [
+        {
+          "type": "stat",
+          "value": 229,
+          "caption": "magasins en France en sept ans"
+        }
+      ],
+      "voice": [
+        "Cette enseigne danoise envahit la France.",
+        "229 magasins. Et ce n'est que le début."
+      ]
+    },
+    {
+      "id": "origine",
+      "label": "Origine",
+      "title": "2013 : **Normal** naît au Danemark",
+      "tone": "succes",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "Le concept",
+          "text": "Cosmétiques, ménager, alimentation : des marques à petits prix"
+        },
+        {
+          "type": "stat",
+          "value": 900,
+          "prefix": "+",
+          "caption": "magasins dans neuf pays d'Europe"
+        }
+      ],
+      "voice": [
+        "2013 : Normal naît au Danemark.",
+        "Cosmétiques, ménager, alimentation de marque, à petits prix.",
+        "Plus de 900 magasins en Europe."
+      ]
+    },
+    {
+      "id": "tournant",
+      "label": "Le tournant",
+      "title": "2019 : premier magasin à **Paris**",
+      "tone": "tournant",
+      "blocks": [
+        {
+          "type": "stat",
+          "value": 347,
+          "suffix": "M€",
+          "tone": "succes",
+          "caption": "de chiffre d'affaires en France en 2024"
+        }
+      ],
+      "voice": [
+        "2019 : premier magasin français, à Paris.",
+        "Cinq ans plus tard : 347 millions d'euros de chiffre d'affaires en France."
+      ]
+    },
+    {
+      "id": "denouement",
+      "label": "La domination",
+      "title": "Objectif : **1 000 magasins** en France",
+      "tone": "succes",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "year": "JUIL. 2026",
+              "text": "Ouverture à Metz",
+              "tone": "succes"
+            },
+            {
+              "year": "SEPT. 2026",
+              "text": "Ouverture près de Tours",
+              "tone": "succes"
+            },
+            {
+              "year": "3 DÉC. 2026",
+              "text": "Ouverture à Quimper",
+              "tone": "succes"
+            }
+          ]
+        }
+      ],
+      "voice": [
+        "Objectif : 1000 magasins en France d'ici dix ans.",
+        "Metz en juillet, Tours en septembre, Quimper ce 3 décembre."
+      ]
+    },
+    {
+      "id": "bilan",
+      "label": "Bilan",
+      "title": "Le prochain **Action** ?",
+      "tone": "neutre",
+      "blocks": [
+        {
+          "type": "fact",
+          "tone": "tournant",
+          "tag": "Pour l'instant",
+          "text": "Action reste loin devant, avec environ 800 magasins"
+        },
+        {
+          "type": "question",
+          "text": "Tu as déjà testé Normal ? Verdict"
+        }
+      ],
+      "voice": [
+        "Alors, Normal, le prochain Action ?",
+        "Pour l'instant, Action reste devant, avec environ 800 magasins.",
+        "Tu as déjà testé Normal ? Dis-le en commentaire."
+      ]
+    }
+  ]
+}

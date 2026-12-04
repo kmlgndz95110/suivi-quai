@@ -13,7 +13,7 @@ export const EnseigneVideo: React.FC<EnseigneVideoProps> = ({ data, timing, hasV
   const musicVolume = hasVoice ? AUDIO.music.volume : AUDIO.music.volumeNoVoice;
   return (
     <AbsoluteFill>
-      <EditorialBackground enseigne={data.enseigne} timing={timing} />
+      <EditorialBackground enseigne={data.enseigne} timing={timing} episode={data.episode} />
 
       {data.music !== false ? (
         <Html5Audio

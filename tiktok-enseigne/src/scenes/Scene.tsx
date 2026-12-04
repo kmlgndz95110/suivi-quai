@@ -1,4 +1,4 @@
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Block, SceneData } from "../types";
 import { SAFE } from "../theme";
 import { StepLabel } from "../components/StepLabel";
@@ -22,13 +22,14 @@ export const Scene: React.FC<{ scene: SceneData; index: number; total: number; c
   cues,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, fps } = useVideoConfig();
   const isHook = scene.id === "hook";
   const isLast = index === total - 1;
   const compact = scene.blocks.length === 2 && scene.blocks.some((b) => b.type === "timeline");
 
   const at = (i: number) => Math.max(0, (cues[i] ?? cues[cues.length - 1] ?? 0) - ANTICIPATION);
-  const titleDelay = Math.max(0, Math.min(at(0), 2));
+  // Accroche : titre déjà en place sur la 1re image (pas d'écran vide = meilleure rétention + miniature).
+  const titleDelay = isHook ? -20 : Math.max(0, Math.min(at(0), 2));
 
   const exit = isLast
     ? 0
@@ -37,6 +38,16 @@ export const Scene: React.FC<{ scene: SceneData; index: number; total: number; c
         extrapolateRight: "clamp",
       });
   const push = interpolate(frame, [0, durationInFrames], [1, 1.025]);
+  // Punch-in d'ouverture sur l'accroche
+  const punchIn = isHook ? 1 + 0.04 * (1 - spring({ frame, fps, config: { damping: 14, stiffness: 220 } })) : 1;
+  // Pulsation à chaque phrase de la voix (garde l'œil en mouvement)
+  const pulse = cues.reduce((acc, c) => {
+    const d = frame - c;
+    return d >= 0 && d < 8 ? acc + 0.014 * Math.sin((Math.PI * d) / 8) : acc;
+  }, 0);
+  // Secousse quand le chiffre choc tombe
+  const shakeD = frame - at(1);
+  const shake = isHook && shakeD >= 0 && shakeD < 8 ? Math.sin(shakeD * 2.7) * (8 - shakeD) * 1.6 : 0;
 
   const renderBlock = (block: Block, i: number) => {
     const delay = at(i + 1);
@@ -63,14 +74,14 @@ export const Scene: React.FC<{ scene: SceneData; index: number; total: number; c
         paddingLeft: SAFE.left,
         paddingRight: SAFE.right,
         opacity: 1 - exit,
-        transform: `translateY(${-exit * 40}px) scale(${push})`,
+        transform: `translate(${shake}px, ${-exit * 40}px) scale(${push * punchIn + pulse})`,
         transformOrigin: "50% 45%",
       }}
     >
       <Sfx name="whoosh" at={0} />
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: compact ? 32 : 44, height: "100%" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
-          <StepLabel label={scene.label} index={index} total={total} tone={scene.tone} delay={0} />
+          <StepLabel label={scene.label} index={index} total={total} tone={scene.tone} delay={isHook ? -20 : 0} />
           <Title text={scene.title} tone={scene.tone} delay={titleDelay} size={isHook ? 96 : compact ? 70 : undefined} />
         </div>
         {scene.blocks.map(renderBlock)}
