@@ -48,6 +48,12 @@ for (const file of files) {
     continue;
   }
   if (d.slug !== slug) err(`slug « ${d.slug} » ≠ nom de fichier « ${slug} »`);
+  if (d.format === "etapes") {
+    validateEtapes(d, err, text);
+    if (!registry.includes(`./${slug}.json`)) err(`non enregistré dans src/data/index.ts`);
+    if (!errors) console.log(`✓ ${file} conforme (format étapes)`);
+    continue;
+  }
   if (!/^[a-z0-9-]+$/.test(d.slug ?? "")) err("slug : minuscules, chiffres et tirets uniquement");
   if (!d.enseigne) err("enseigne manquante");
   if (!ANGLES.includes(d.angle)) err(`angle invalide (${ANGLES.join(", ")})`);
@@ -118,3 +124,38 @@ for (const file of files) {
   if (!errors) console.log(`✓ ${file} conforme`);
 }
 process.exit(errors ? 1 : 0);
+
+/** Format « Construis-le » : accroche → 4 à 10 étapes → finale « Bravo ». */
+function validateEtapes(d, err, text) {
+  const builds = readFileSync(join(root, "src", "builds", "index.ts"), "utf8");
+  if (!d.build || !new RegExp(`\\b${d.build}\\s*:`).test(builds)) err(`build « ${d.build} » absent de src/builds/index.ts`);
+  if (!d.sujet) err("sujet manquant");
+  if (!Array.isArray(d.sources) || !d.sources.length) err("au moins une source est requise");
+  if (!d.post?.caption || d.post.caption.length > 150) err("post.caption : 1 à 150 caractères");
+  const tags = d.post?.hashtags ?? [];
+  if (tags.length < 3 || tags.length > 6) err("post.hashtags : 3 à 6 hashtags");
+  const sc = d.scenes ?? [];
+  const steps = sc.slice(1, -1);
+  if (sc[0]?.id !== "hook") err("1re scène : hook");
+  if (sc[sc.length - 1]?.id !== "finale") err("dernière scène : finale");
+  if (steps.length < 4 || steps.length > 10) err(`4 à 10 étapes, reçu ${steps.length}`);
+  steps.forEach((s, i) => s.id !== `step-${i + 1}` && err(`scène ${i + 2} : id attendu step-${i + 1}, reçu ${s.id}`));
+  for (const s of sc) {
+    const w = `scène ${s.id}`;
+    text(`${w}.title`, s.title);
+    if (words(s.title ?? "") > 8) err(`${w}.title : 8 mots max (animation = vedette)`);
+    if (!Array.isArray(s.voice) || s.voice.length < 1 || s.voice.length > 3) err(`${w}.voice : 1 à 3 phrases`);
+    (s.voice ?? []).forEach((v, j) => {
+      if (words(v) > 20) err(`${w}.voice[${j}] : 20 mots max → « ${v} »`);
+      if (/[€$%]/.test(v)) err(`${w}.voice[${j}] : unités en toutes lettres`);
+    });
+    if (s.chip) {
+      if (!s.chip.value || s.chip.value.length > 14) err(`${w}.chip.value : 1 à 14 caractères`);
+      text(`${w}.chip.caption`, s.chip.caption);
+    } else if (s.id !== "finale") err(`${w}.chip manquant (chiffre ou mot-clé de l'étape)`);
+  }
+  const fin = sc[sc.length - 1] ?? {};
+  if (!fin.subtitle) err("finale.subtitle manquant (« Tu viens de fabriquer… »)");
+  if (!fin.question?.includes("?")) err("finale.question doit contenir « ? »");
+  if ((fin.voice ?? []).length !== 3) err("finale.voice : 3 phrases (bravo, fait réel, question)");
+}

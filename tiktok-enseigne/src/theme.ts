@@ -69,5 +69,7 @@ export const AUDIO = {
     counter: { file: "audio/counter.wav", volume: 0.5 },
     impact: { file: "audio/impact.wav", volume: 0.8 },
     notif: { file: "audio/notif.wav", volume: 0.55 },
+    tada: { file: "audio/tada.wav", volume: 0.7 },
+    confetti: { file: "audio/confetti.wav", volume: 0.5 },
   },
 } as const;

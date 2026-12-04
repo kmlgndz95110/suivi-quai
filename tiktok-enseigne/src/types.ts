@@ -43,6 +43,7 @@ export type SceneData = {
 };
 
 export type EnseigneData = {
+  format?: "enseigne";
   slug: string;
   enseigne: string;
   angle: "crise" | "fermeture" | "domination";
@@ -58,7 +59,7 @@ export type EnseigneData = {
 
 /** Minutage produit par scripts/voice.py (secondes, absolues). */
 export type SceneTiming = {
-  id: SceneId;
+  id: SceneId | string;
   start: number;
   end: number;
   /** Début de chaque phrase : [titre, bloc 1, bloc 2]. */
@@ -67,3 +68,31 @@ export type SceneTiming = {
 };
 
 export type Timing = { slug: string; total: number; scenes: SceneTiming[] };
+
+/* ---------- Format « Construis-le » (étapes animées) ---------- */
+export type EtapeScene = {
+  /** hook | step-1 … step-N | finale */
+  id: string;
+  /** Titre court ; **mot** surligné. */
+  title: string;
+  voice: string[];
+  /** Fiche chiffrée affichée sous l'animation. */
+  chip?: { value: string; caption: string };
+  /** Finale uniquement. */
+  subtitle?: string;
+  question?: string;
+};
+
+export type EtapesData = {
+  format: "etapes";
+  slug: string;
+  sujet: string;
+  /** Nom du composant d'animation dans src/builds/index.ts */
+  build: string;
+  series?: string;
+  episode?: number;
+  music?: boolean;
+  post?: { caption: string; hashtags: string[] };
+  sources: { label: string; url: string }[];
+  scenes: EtapeScene[];
+};

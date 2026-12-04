@@ -1,0 +1,163 @@
+{
+  "format": "etapes",
+  "slug": "puce",
+  "sujet": "Puce électronique",
+  "build": "puce",
+  "series": "CONSTRUIS-LE",
+  "episode": 1,
+  "post": {
+    "caption": "Du sable à la puce électronique en 8 étapes 🔬 Prochain défi en commentaire !",
+    "hashtags": [
+      "#puce",
+      "#semiconducteur",
+      "#science",
+      "#apprendresurtiktok",
+      "#construisle"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Wikipedia — Fabrication des semi-conducteurs",
+      "url": "https://fr.wikipedia.org/wiki/Fabrication_des_dispositifs_%C3%A0_semi-conducteurs"
+    },
+    {
+      "label": "Wikipedia — Procédé de Czochralski",
+      "url": "https://fr.wikipedia.org/wiki/Proc%C3%A9d%C3%A9_de_Czochralski"
+    },
+    {
+      "label": "Wikipedia — Wafer",
+      "url": "https://fr.wikipedia.org/wiki/Wafer"
+    },
+    {
+      "label": "Wikipedia — Lithographie extrême ultraviolet",
+      "url": "https://fr.wikipedia.org/wiki/Lithographie_extr%C3%AAme_ultraviolet"
+    },
+    {
+      "label": "Wikipedia — Silicium",
+      "url": "https://fr.wikipedia.org/wiki/Silicium"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "Fabrique une **puce** en 8 étapes",
+      "voice": [
+        "Aujourd'hui, tu vas fabriquer une puce électronique.",
+        "Et tout commence… avec du sable."
+      ],
+      "chip": {
+        "value": "8 ÉTAPES",
+        "caption": "du sable à la puce"
+      }
+    },
+    {
+      "id": "step-1",
+      "title": "Prends du **sable**",
+      "voice": [
+        "Étape 1 : prends du sable, riche en silice."
+      ],
+      "chip": {
+        "value": "SILICE",
+        "caption": "la matière première"
+      }
+    },
+    {
+      "id": "step-2",
+      "title": "**Purifie** le silicium",
+      "voice": [
+        "Étape 2 : chauffe-le pour extraire le silicium.",
+        "Pur à presque cent pour cent."
+      ],
+      "chip": {
+        "value": "99,9999999 %",
+        "caption": "de pureté"
+      }
+    },
+    {
+      "id": "step-3",
+      "title": "Tire un **lingot**",
+      "voice": [
+        "Étape 3 : fonds-le à 1414 degrés.",
+        "Et tire lentement un lingot parfait."
+      ],
+      "chip": {
+        "value": "1 414 °C",
+        "caption": "température de fusion"
+      }
+    },
+    {
+      "id": "step-4",
+      "title": "Découpe des **wafers**",
+      "voice": [
+        "Étape 4 : découpe le lingot en tranches ultra fines.",
+        "Les wafers."
+      ],
+      "chip": {
+        "value": "300 mm",
+        "caption": "de diamètre"
+      }
+    },
+    {
+      "id": "step-5",
+      "title": "Dessine à la **lumière**",
+      "voice": [
+        "Étape 5 : la photolithographie.",
+        "Les UV dessinent les circuits à travers un masque."
+      ],
+      "chip": {
+        "value": "13,5 nm",
+        "caption": "longueur d'onde EUV"
+      }
+    },
+    {
+      "id": "step-6",
+      "title": "Crée les **transistors**",
+      "voice": [
+        "Étape 6 : grave les motifs et bombarde-les d'ions.",
+        "Tu crées des milliards de transistors."
+      ],
+      "chip": {
+        "value": "MILLIARDS",
+        "caption": "de transistors par puce"
+      }
+    },
+    {
+      "id": "step-7",
+      "title": "Relie tout en **cuivre**",
+      "voice": [
+        "Étape 7 : empile les couches de cuivre.",
+        "Elles relient tous les transistors entre eux."
+      ],
+      "chip": {
+        "value": "+10",
+        "caption": "couches de connexions"
+      }
+    },
+    {
+      "id": "step-8",
+      "title": "Découpe, teste, **emballe**",
+      "voice": [
+        "Étape 8 : découpe chaque puce, teste-la, et mets-la en boîtier."
+      ],
+      "chip": {
+        "value": "TEST OK",
+        "caption": "chaque puce est vérifiée"
+      }
+    },
+    {
+      "id": "finale",
+      "title": "**BRAVO !**",
+      "subtitle": "Tu viens de fabriquer une puce",
+      "voice": [
+        "Bravo ! Tu viens de fabriquer une puce.",
+        "En vrai, ça prend environ trois mois.",
+        "Prochain défi ? Dis-le en commentaire."
+      ],
+      "chip": {
+        "value": "3 MOIS",
+        "caption": "environ, dans une vraie usine"
+      },
+      "question": "Prochain défi ? Dis-le en commentaire"
+    }
+  ]
+}
