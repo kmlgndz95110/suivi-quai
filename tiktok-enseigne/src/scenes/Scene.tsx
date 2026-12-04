@@ -2,6 +2,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remo
 import type { Block, SceneData } from "../types";
 import { SAFE } from "../theme";
 import { StepLabel } from "../components/StepLabel";
+import { Sfx } from "../components/Sfx";
 import { Title } from "../components/Title";
 import { FactCard, QuestionCard, StatCard, TimelineCard } from "../components/Blocks";
 
@@ -53,6 +54,7 @@ export const Scene: React.FC<{ scene: SceneData; index: number; total: number }>
         transform: `translateY(${-exit * 40}px)`,
       }}
     >
+      <Sfx name="whoosh" at={0} />
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: compact ? 32 : 44, height: "100%" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
           <StepLabel label={scene.label} index={index} total={total} tone={scene.tone} delay={2} />

@@ -4,10 +4,12 @@
   "private": true,
   "description": "Vidéos TikTok 9:16 sur l'histoire des enseignes (Remotion)",
   "scripts": {
+    "audio": "node scripts/audio.mjs",
+    "predev": "node scripts/audio.mjs",
     "dev": "remotion studio",
+    "validate": "node scripts/validate.mjs",
     "render": "node scripts/render.mjs",
-    "typecheck": "tsc --noEmit",
-    "validate": "node scripts/validate.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "5.3.0",

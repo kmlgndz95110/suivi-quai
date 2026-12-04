@@ -54,3 +54,21 @@ export const SPRING = {
   smooth: { damping: 200 },
   pop: { damping: 14, stiffness: 160, mass: 0.8 },
 } as const;
+
+/** Bande-son générée par scripts/audio.mjs (public/audio). Volumes 0-1. */
+export const AUDIO = {
+  music: {
+    crise: "audio/music-crise.wav",
+    fermeture: "audio/music-crise.wav",
+    domination: "audio/music-domination.wav",
+    volume: 0.42,
+  },
+  sfx: {
+    whoosh: { file: "audio/whoosh.wav", volume: 0.55 },
+    pop: { file: "audio/pop.wav", volume: 0.45 },
+    counterShort: { file: "audio/counter-1100.wav", volume: 0.6 },
+    counterLong: { file: "audio/counter-1400.wav", volume: 0.6 },
+    impact: { file: "audio/impact.wav", volume: 0.9 },
+    notif: { file: "audio/notif.wav", volume: 0.7 },
+  },
+} as const;

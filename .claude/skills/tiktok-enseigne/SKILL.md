@@ -16,10 +16,10 @@ Le code (design, timing, safe zones, animations) est **déjà fixé** : pour une
 4. **Valider** : `cd tiktok-enseigne && npm run validate -- <slug>` (bloquant, doit afficher ✓).
 5. **Prévisualiser** une image par scène (frames 90, 400, 760, 1120, 1330) et la regarder :
    `npx remotion still src/index.ts <slug> out/still-<f>.png --frame=<f>` — vérifier qu'aucun bloc ne déborde de la zone sûre.
-6. **Rendre** : `npm run render -- <slug>` → `out/<slug>.mp4` (valide puis rend ; utilise `/opt/pw-browsers/chromium_headless_shell` s'il existe, sinon `REMOTION_BROWSER_EXECUTABLE`).
+6. **Rendre** : `npm run render -- <slug>` → `out/<slug>.mp4` (valide, génère l'audio, rend, normalise le volume ; utilise `/opt/pw-browsers/chromium_headless_shell` s'il existe, sinon `REMOTION_BROWSER_EXECUTABLE`).
 7. Lister les sources à l'utilisateur.
 
-Installation (1re fois) : `cd tiktok-enseigne && npm install`. Studio : `npm run dev`.
+Installation (1re fois) : `cd tiktok-enseigne && npm install`. Studio : `npm run dev` (génère l'audio). Audio seul : `npm run audio`.
 
 ## Règles imposées
 
@@ -44,6 +44,12 @@ Haut 150 · bas 320 · droite 140 · gauche 60 → zone de contenu 880 px de lar
 - Une frise + un 2e bloc déclenchent automatiquement le mode compact.
 - Animations : `spring()` Remotion uniquement (entrées en glissé, cartes « pop », compteur, surlignage) ; pas de transitions agressives.
 
+### Son (automatique, toujours présent)
+- Bande-son **originale générée par code** (`scripts/audio.mjs` → `public/audio/`, sans droits ni réseau) : musique 120 BPM calée sur les 5 scènes (montée avant chaque transition), ambiance `crise` (mineure) ou `domination` (majeure) selon `angle`.
+- Bruitages synchronisés dans les composants : whoosh (changement de scène), pop (carte, étape de frise), compteur + ding (chiffre), impact (chiffre de l'accroche), notification (question finale).
+- Volumes dans `AUDIO` (`src/theme.ts`) ; le rendu normalise à **-14 LUFS** (standard TikTok). `"music": false` dans le JSON coupe la musique (bruitages conservés), par ex. pour poser un son tendance dans TikTok.
+- Pas de voix off intégrée (pas de moteur TTS) : utiliser la voix de synthèse de TikTok, ou en ajouter une via `<Html5Audio>` si un fichier voix est fourni.
+
 ### Structure narrative (45 s, fixe, `SCENE_TIMING`)
 | id | Temps | Contenu | tone conseillé |
 |---|---|---|---|
@@ -62,5 +68,5 @@ Haut 150 · bas 320 · droite 140 · gauche 60 → zone de contenu 880 px de lar
 - Le validateur (`scripts/validate.mjs`) refuse : ordre de scènes faux, > 2 blocs, > 12 mots, tone invalide, hook sans chiffre, bilan sans question, slug non enregistré, sources absentes.
 
 ## Fichiers clés
-`src/theme.ts` (tokens/timing/safe zones) · `src/types.ts` (schéma) · `src/scenes/Scene.tsx` (mise en page) · `src/components/*` (blocs) · `scripts/validate.mjs` · `scripts/render.mjs`.
+`src/theme.ts` (tokens/timing/safe zones) · `src/types.ts` (schéma) · `src/scenes/Scene.tsx` (mise en page) · `src/components/*` (blocs) · `scripts/validate.mjs` · `scripts/audio.mjs` · `scripts/render.mjs` · `src/components/Sfx.tsx`.
 Exemple complet : `src/data/gifi.json`.

@@ -3,6 +3,7 @@ import type { FactBlock, QuestionBlock, StatBlock, TimelineBlock, Tone } from ".
 import { CARD, COLORS, CONTENT_WIDTH, FONTS, TONE_TAG, toneColor } from "../theme";
 import { Card, ToneTag } from "./Card";
 import { enterStyle, formatNumber, useEnter } from "./anim";
+import { Sfx } from "./Sfx";
 
 export const StatCard: React.FC<{ block: StatBlock; tone: Tone; delay: number; hero?: boolean; compact?: boolean }> = ({
   block,
@@ -27,6 +28,8 @@ export const StatCard: React.FC<{ block: StatBlock; tone: Tone; delay: number; h
 
   return (
     <Card delay={delay}>
+      <Sfx name={hero ? "counterShort" : "counterLong"} at={delay + 4} />
+      {hero ? <Sfx name="impact" at={delay} /> : null}
       <ToneTag text={TONE_TAG[t]} color={color} />
       <div
         style={{
@@ -78,6 +81,7 @@ const TimelineRow: React.FC<{ year: string; text: string; color: string; delay: 
   const p = useEnter(delay);
   return (
     <div style={{ display: "flex", gap: 24, ...enterStyle(p, 40) }}>
+      <Sfx name="pop" at={delay} volume={0.6} />
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 28 }}>
         <div style={{ width: 28, height: 28, backgroundColor: color, border: CARD.border, flexShrink: 0, marginTop: 6 }} />
         {!last ? <div style={{ width: 2, flex: 1, backgroundColor: COLORS.ink }} /> : null}
@@ -117,6 +121,7 @@ export const QuestionCard: React.FC<{ block: QuestionBlock; delay: number }> = (
   const bounce = Math.sin(((frame - delay) / 30) * Math.PI * 2) * 6;
   return (
     <Card delay={delay} background={COLORS.ink} style={{ boxShadow: `4px 4px 0px ${COLORS.tournant}` }}>
+      <Sfx name="notif" at={delay + 8} />
       <div style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 58, lineHeight: 1.12, color: COLORS.bg, letterSpacing: "-0.02em" }}>
         {block.text}
       </div>

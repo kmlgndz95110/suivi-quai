@@ -1,5 +1,6 @@
 import { CARD, COLORS } from "../theme";
 import { popStyle, useEnter } from "./anim";
+import { Sfx } from "./Sfx";
 
 export const Card: React.FC<{
   delay: number;
@@ -23,6 +24,7 @@ export const Card: React.FC<{
         ...style,
       }}
     >
+      <Sfx name="pop" at={delay} />
       {children}
     </div>
   );

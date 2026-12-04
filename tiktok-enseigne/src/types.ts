@@ -44,6 +44,8 @@ export type EnseigneData = {
   slug: string;
   enseigne: string;
   angle: "crise" | "fermeture" | "domination";
+  /** false pour couper la musique (bruitages conservés). */
+  music?: boolean;
   sources: { label: string; url: string }[];
   scenes: SceneData[];
 };
