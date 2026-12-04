@@ -1,0 +1,62 @@
+{
+  "slug": "mon-enseigne",
+  "enseigne": "Mon Enseigne",
+  "angle": "fermeture",
+  "sources": [{ "label": "Média — titre de l'article", "url": "https://..." }],
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "Dossier choc",
+      "title": "Accroche courte avec un **mot-clé**",
+      "tone": "crise",
+      "blocks": [{ "type": "stat", "value": 300, "caption": "magasins fermés en un an" }]
+    },
+    {
+      "id": "origine",
+      "label": "Origine",
+      "title": "1984 : naissance de **l'enseigne**",
+      "tone": "succes",
+      "blocks": [
+        { "type": "fact", "tag": "Le concept", "text": "Le concept en une phrase courte" },
+        { "type": "stat", "value": 1.2, "decimals": 1, "suffix": "Md€", "caption": "de chiffre d'affaires au sommet" }
+      ]
+    },
+    {
+      "id": "tournant",
+      "label": "Le tournant",
+      "title": "2015 : le **pari** qui change tout",
+      "tone": "tournant",
+      "blocks": [
+        { "type": "fact", "text": "La décision stratégique en douze mots maximum" },
+        { "type": "stat", "value": 40, "suffix": "%", "caption": "de ventes perdues en trois ans" }
+      ]
+    },
+    {
+      "id": "denouement",
+      "label": "La chute",
+      "title": "2024 : **liquidation** judiciaire",
+      "tone": "crise",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "2022", "text": "Premier plan social", "tone": "tournant" },
+            { "year": "2023", "text": "Redressement judiciaire", "tone": "crise" },
+            { "year": "2024", "text": "Liquidation, rideau baissé", "tone": "crise" }
+          ]
+        },
+        { "type": "stat", "value": 2000, "caption": "salariés concernés" }
+      ]
+    },
+    {
+      "id": "bilan",
+      "label": "Bilan",
+      "title": "40 ans d'histoire… et **après ?**",
+      "tone": "neutre",
+      "blocks": [
+        { "type": "fact", "tone": "tournant", "text": "La leçon à retenir en une phrase" },
+        { "type": "question", "text": "Tu y faisais tes courses ? Raconte" }
+      ]
+    }
+  ]
+}

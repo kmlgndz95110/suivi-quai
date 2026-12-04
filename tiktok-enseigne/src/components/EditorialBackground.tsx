@@ -1,0 +1,98 @@
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { COLORS, FONTS, SAFE, SCENE_ORDER, SCENE_TIMING, VIDEO } from "../theme";
+
+const GRID = 60;
+
+export const EditorialBackground: React.FC<{ enseigne: string }> = ({ enseigne }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const intro = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" });
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
+      {/* Grille éditoriale légère, alignée sur la marge gauche */}
+      <AbsoluteFill
+        style={{
+          backgroundImage: `linear-gradient(${COLORS.grid} 1px, transparent 1px), linear-gradient(90deg, ${COLORS.grid} 1px, transparent 1px)`,
+          backgroundSize: `${GRID}px ${GRID}px`,
+          backgroundPosition: `${SAFE.left}px ${SAFE.top}px`,
+        }}
+      />
+      {/* Guides de colonnes (bords de la zone de contenu) */}
+      {[SAFE.left, VIDEO.width - SAFE.right].map((x) => (
+        <div
+          key={x}
+          style={{
+            position: "absolute",
+            left: x,
+            top: 0,
+            bottom: 0,
+            width: 2,
+            backgroundColor: COLORS.gridStrong,
+          }}
+        />
+      ))}
+
+      {/* En-tête éditorial */}
+      <div
+        style={{
+          position: "absolute",
+          top: SAFE.top,
+          left: SAFE.left,
+          right: SAFE.right,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          fontFamily: FONTS.mono,
+          fontWeight: 700,
+          fontSize: 24,
+          letterSpacing: 2,
+          color: COLORS.ink,
+          opacity: intro,
+          borderBottom: `2px solid ${COLORS.ink}`,
+          paddingBottom: 12,
+        }}
+      >
+        <span>HISTOIRE D'ENSEIGNE</span>
+        <span style={{ backgroundColor: COLORS.ink, color: COLORS.bg, padding: "4px 12px" }}>
+          {enseigne.toUpperCase()}
+        </span>
+      </div>
+
+      {/* Barre de progression par scène (au-dessus de la zone basse masquée) */}
+      <div
+        style={{
+          position: "absolute",
+          left: SAFE.left,
+          right: SAFE.right,
+          bottom: SAFE.bottom + 20,
+          display: "flex",
+          gap: 10,
+          opacity: intro,
+        }}
+      >
+        {SCENE_ORDER.map((id) => {
+          const { from, to } = SCENE_TIMING[id];
+          const fill = interpolate(t, [from, to], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          });
+          return (
+            <div
+              key={id}
+              style={{
+                flex: to - from,
+                height: 10,
+                border: `2px solid ${COLORS.ink}`,
+                backgroundColor: COLORS.paper,
+              }}
+            >
+              <div style={{ width: `${fill * 100}%`, height: "100%", backgroundColor: COLORS.ink }} />
+            </div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
