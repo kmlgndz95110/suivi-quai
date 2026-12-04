@@ -8,6 +8,8 @@ description: Génère une vidéo TikTok 9:16 « Construis-le » (1080x1920, 30 f
 Même projet Remotion que `tiktok-enseigne` (`tiktok-enseigne/`), même DA (fond crème, grille, cartes à bordure 2px + ombre 4px, Montserrat / JetBrains Mono, vert/ambre/rouge), même chaîne voix + musique + contrôle du son.
 Exemple complet : `src/data/puce.json` + `src/builds/puce.tsx`.
 
+**Skills à charger pour un rendu pro (pas « effet IA »)** : `short-form-video` (hook, coupes irrégulières 2-4 s, boucle), `caption-animation` + `remotion-captions` (sous-titres mot à mot calés sur la voix), `remotion-best-practices` → `remotion-markup` (vidéos, transitions, motion blur, effets). Voix réelle ElevenLabs plutôt que Kokoro ; vraies images (b-roll vidIQ) plutôt que du SVG plat.
+
 ## Structure imposée
 | Scène | Durée | Contenu |
 |---|---|---|
