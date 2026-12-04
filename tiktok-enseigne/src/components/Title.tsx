@@ -6,7 +6,7 @@ import { enterStyle, useEnter } from "./anim";
 /** Titre fort ; les segments entre **...** sont surlignés dans la couleur sémantique. */
 export const Title: React.FC<{ text: string; tone: Tone; delay?: number; size?: number }> = ({ text, tone, delay = 0, size }) => {
   const p = useEnter(delay);
-  const hl = useEnter(delay + 12);
+  const hl = useEnter(delay + 6);
   const plain = text.replace(/\*\*/g, "");
   const fontSize = size ?? (plain.length <= 34 ? 92 : plain.length <= 52 ? 80 : 68);
   const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);

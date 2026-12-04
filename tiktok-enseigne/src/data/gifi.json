@@ -3,11 +3,26 @@
   "enseigne": "GiFi",
   "angle": "crise",
   "sources": [
-    { "label": "France 3 Occitanie — GiFi en redressement judiciaire (nov. 2026)", "url": "https://france3-regions.franceinfo.fr/occitanie/haute-garonne/toulouse/gifi-en-redressement-judiciaire-67-magasin-fermes-90-millions-d-euros-de-passif-et-pres-de-2-000-emplois-menaces-3444141.html" },
-    { "label": "Faire.fr — 513 magasins en suspens", "url": "https://www.faire.fr/gifi-menace-de-faillite-le-sort-de-513-magasins-et-de-6-000-salaries-en-suspens" },
-    { "label": "Le Quotidien des Entreprises — Que devient Tati ?", "url": "https://www.lequotidiendesentreprises.fr/marques-iconiques/que-devient-tati/" },
-    { "label": "LSA — GiFi est officiellement à vendre", "url": "https://www.lsa-conso.fr/gifi-est-officiellement-a-vendre,458110/" },
-    { "label": "Wikipedia — Philippe Ginestet", "url": "https://en.wikipedia.org/wiki/Philippe_Ginestet" }
+    {
+      "label": "France 3 Occitanie — GiFi en redressement judiciaire (nov. 2026)",
+      "url": "https://france3-regions.franceinfo.fr/occitanie/haute-garonne/toulouse/gifi-en-redressement-judiciaire-67-magasin-fermes-90-millions-d-euros-de-passif-et-pres-de-2-000-emplois-menaces-3444141.html"
+    },
+    {
+      "label": "Faire.fr — 513 magasins en suspens",
+      "url": "https://www.faire.fr/gifi-menace-de-faillite-le-sort-de-513-magasins-et-de-6-000-salaries-en-suspens"
+    },
+    {
+      "label": "Le Quotidien des Entreprises — Que devient Tati ?",
+      "url": "https://www.lequotidiendesentreprises.fr/marques-iconiques/que-devient-tati/"
+    },
+    {
+      "label": "LSA — GiFi est officiellement à vendre",
+      "url": "https://www.lsa-conso.fr/gifi-est-officiellement-a-vendre,458110/"
+    },
+    {
+      "label": "Wikipedia — Philippe Ginestet",
+      "url": "https://en.wikipedia.org/wiki/Philippe_Ginestet"
+    }
   ],
   "scenes": [
     {
@@ -16,7 +31,15 @@
       "title": "Le roi du **discount** au tribunal",
       "tone": "crise",
       "blocks": [
-        { "type": "stat", "value": 513, "caption": "magasins GiFi suspendus à une décision de justice" }
+        {
+          "type": "stat",
+          "value": 513,
+          "caption": "magasins GiFi suspendus à une décision de justice"
+        }
+      ],
+      "voice": [
+        "Le roi du discount est au tribunal.",
+        "513 magasins suspendus à la justice."
       ]
     },
     {
@@ -25,8 +48,23 @@
       "title": "1981 : Philippe Ginestet lance **GiFi**",
       "tone": "succes",
       "blocks": [
-        { "type": "fact", "tag": "Le concept", "text": "Déco, fête, maison : le bazar discount à petits prix" },
-        { "type": "stat", "value": 1.3, "decimals": 1, "suffix": "Md€", "caption": "de chiffre d'affaires TTC pour le groupe" }
+        {
+          "type": "fact",
+          "tag": "Le concept",
+          "text": "Déco, fête, maison : le bazar discount à petits prix"
+        },
+        {
+          "type": "stat",
+          "value": 1.3,
+          "decimals": 1,
+          "suffix": "Md€",
+          "caption": "de chiffre d'affaires TTC pour le groupe"
+        }
+      ],
+      "voice": [
+        "1981 : Philippe Ginestet lance GiFi.",
+        "Le bazar discount à petits prix.",
+        "1,3 milliard d'euros de chiffre d'affaires."
       ]
     },
     {
@@ -35,8 +73,23 @@
       "title": "2017 : GiFi rachète **Tati**, icône en faillite",
       "tone": "tournant",
       "blocks": [
-        { "type": "stat", "value": 150, "suffix": "M€", "caption": "injectés dans Tati, le double du plan initial" },
-        { "type": "fact", "tone": "crise", "tag": "Gouffre", "text": "Environ 50 M€ de pertes par an en 2019 et 2020" }
+        {
+          "type": "stat",
+          "value": 150,
+          "suffix": "M€",
+          "caption": "injectés dans Tati, le double du plan initial"
+        },
+        {
+          "type": "fact",
+          "tone": "crise",
+          "tag": "Gouffre",
+          "text": "Environ 50 M€ de pertes par an en 2019 et 2020"
+        }
+      ],
+      "voice": [
+        "2017 : GiFi rachète Tati.",
+        "150 millions d'euros injectés.",
+        "Et 50 millions de pertes par an."
       ]
     },
     {
@@ -48,12 +101,34 @@
         {
           "type": "timeline",
           "items": [
-            { "year": "FIN 2024", "text": "Mise en vente, la banque Lazard mandatée", "tone": "tournant" },
-            { "year": "2025", "text": "Plan G45 : fermetures et cessions à Grand Frais", "tone": "tournant" },
-            { "year": "3 NOV. 2026", "text": "Redressement judiciaire au tribunal de Toulouse", "tone": "crise" }
+            {
+              "year": "FIN 2024",
+              "text": "Mise en vente, la banque Lazard mandatée",
+              "tone": "tournant"
+            },
+            {
+              "year": "2025",
+              "text": "Plan G45 : fermetures et cessions à Grand Frais",
+              "tone": "tournant"
+            },
+            {
+              "year": "3 NOV. 2026",
+              "text": "Redressement judiciaire au tribunal de Toulouse",
+              "tone": "crise"
+            }
           ]
         },
-        { "type": "stat", "value": 90, "suffix": "M€", "caption": "de passif, près de 2 000 emplois menacés" }
+        {
+          "type": "stat",
+          "value": 90,
+          "suffix": "M€",
+          "caption": "de passif, près de 2 000 emplois menacés"
+        }
+      ],
+      "voice": [
+        "2026 : redressement judiciaire.",
+        "Mise en vente, fermetures, puis le tribunal de Toulouse.",
+        "90 millions de passif, 2000 emplois menacés."
       ]
     },
     {
@@ -62,8 +137,20 @@
       "title": "45 ans de bazar… et **maintenant ?**",
       "tone": "neutre",
       "blocks": [
-        { "type": "fact", "tone": "tournant", "text": "Rachat de Tati, pertes, mise en vente : le modèle vacille" },
-        { "type": "question", "text": "GiFi peut-il encore être sauvé ? Ton avis" }
+        {
+          "type": "fact",
+          "tone": "tournant",
+          "text": "Rachat de Tati, pertes, mise en vente : le modèle vacille"
+        },
+        {
+          "type": "question",
+          "text": "GiFi peut-il encore être sauvé ? Ton avis"
+        }
+      ],
+      "voice": [
+        "45 ans de bazar… et maintenant ?",
+        "Le modèle vacille.",
+        "GiFi peut-il être sauvé ? Dis-le en commentaire."
       ]
     }
   ]

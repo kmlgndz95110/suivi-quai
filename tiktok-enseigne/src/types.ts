@@ -38,6 +38,8 @@ export type SceneData = {
   title: string;
   tone: Tone;
   blocks: Block[];
+  /** Voix off : 1 phrase pour le titre + 1 phrase par bloc (même ordre). */
+  voice: string[];
 };
 
 export type EnseigneData = {
@@ -49,3 +51,15 @@ export type EnseigneData = {
   sources: { label: string; url: string }[];
   scenes: SceneData[];
 };
+
+/** Minutage produit par scripts/voice.py (secondes, absolues). */
+export type SceneTiming = {
+  id: SceneId;
+  start: number;
+  end: number;
+  /** Début de chaque phrase : [titre, bloc 1, bloc 2]. */
+  cues: number[];
+  files: { src: string; start: number; duration: number }[];
+};
+
+export type Timing = { slug: string; total: number; scenes: SceneTiming[] };

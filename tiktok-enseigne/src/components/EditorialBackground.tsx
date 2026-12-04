@@ -1,13 +1,14 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, FONTS, SAFE, SCENE_ORDER, SCENE_TIMING, VIDEO } from "../theme";
+import type { Timing } from "../types";
+import { COLORS, FONTS, SAFE, VIDEO } from "../theme";
 
 const GRID = 60;
 
-export const EditorialBackground: React.FC<{ enseigne: string }> = ({ enseigne }) => {
+export const EditorialBackground: React.FC<{ enseigne: string; timing: Timing }> = ({ enseigne, timing }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const intro = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" });
+  const intro = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp" });
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
@@ -72,8 +73,7 @@ export const EditorialBackground: React.FC<{ enseigne: string }> = ({ enseigne }
           opacity: intro,
         }}
       >
-        {SCENE_ORDER.map((id) => {
-          const { from, to } = SCENE_TIMING[id];
+        {timing.scenes.map(({ id, start: from, end: to }) => {
           const fill = interpolate(t, [from, to], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

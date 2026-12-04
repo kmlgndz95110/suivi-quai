@@ -1,72 +1,78 @@
 ---
 name: tiktok-enseigne
-description: Génère une vidéo TikTok 9:16 (1080x1920, 30 fps, 45 s, MP4) racontant l'histoire d'une enseigne (succès, tournant, crise/fermeture ou domination) avec Remotion, dans la direction artistique « Éditorial / Infographie Pop ». À utiliser dès qu'on demande une vidéo TikTok/Reels/Shorts sur une marque, un magasin, une chaîne ou une enseigne (« fais la vidéo sur Camaïeu », « TikTok sur la chute de Pimkie », « vidéo enseigne Action »).
+description: Génère une vidéo TikTok 9:16 (1080x1920, 30 fps, 25-35 s, MP4) avec voix off française, musique et bruitages, racontant l'histoire d'une enseigne (succès, tournant, crise/fermeture ou domination) avec Remotion, dans la direction artistique « Éditorial / Infographie Pop ». À utiliser dès qu'on demande une vidéo TikTok/Reels/Shorts sur une marque, un magasin, une chaîne ou une enseigne, ou sur l'actualité du commerce (« fais la vidéo sur Camaïeu », « TikTok sur la chute de Pimkie », « 3 vidéos sur l'actu des enseignes »).
 ---
 
 # tiktok-enseigne
 
 Projet Remotion : `tiktok-enseigne/` (racine du dépôt). Une enseigne = un fichier `src/data/<slug>.json`.
-Le code (design, timing, safe zones, animations) est **déjà fixé** : pour une nouvelle vidéo, on n'écrit **que le JSON**.
+Le code (design, rythme, safe zones, animations, son) est **déjà fixé** : pour une nouvelle vidéo, on n'écrit **que le JSON**.
 
 ## Workflow (à suivre dans l'ordre)
 
-1. **Recherche** (WebSearch) : dates, chiffres, procédure en cours. Ne garder que des faits sourcés ; si les sources divergent, prendre la formulation la plus prudente. Jamais de chiffre inventé.
-2. **Écrire** `tiktok-enseigne/src/data/<slug>.json` à partir de `template.json` (dans ce dossier de skill). `slug` = nom de fichier, minuscules/chiffres/tirets.
+1. **Recherche** (WebSearch, mode extended pour l'actu) : dates, chiffres, procédure en cours. Ne garder que des faits sourcés ; si les sources divergent, prendre la formulation la plus prudente. Jamais de chiffre inventé. Pour « l'actualité récente », viser les 4-6 dernières semaines.
+2. **Écrire** `tiktok-enseigne/src/data/<slug>.json` à partir de `template.json` (dans ce dossier de skill) : textes à l'écran + `voice` (script voix off). `slug` = nom de fichier, minuscules/chiffres/tirets.
 3. **Enregistrer** l'enseigne dans `src/data/index.ts` (import + ajout au tableau `ENSEIGNES`).
-4. **Valider** : `cd tiktok-enseigne && npm run validate -- <slug>` (bloquant, doit afficher ✓).
-5. **Prévisualiser** une image par scène (frames 90, 400, 760, 1120, 1330) et la regarder :
-   `npx remotion still src/index.ts <slug> out/still-<f>.png --frame=<f>` — vérifier qu'aucun bloc ne déborde de la zone sûre.
-6. **Rendre** : `npm run render -- <slug>` → `out/<slug>.mp4` (valide, génère l'audio, rend, normalise le volume ; utilise `/opt/pw-browsers/chromium_headless_shell` s'il existe, sinon `REMOTION_BROWSER_EXECUTABLE`).
-7. Lister les sources à l'utilisateur.
+4. **Rendre** : `cd tiktok-enseigne && npm run render -- <slug>` → `out/<slug>.mp4`.
+   Chaîne automatique : validation → voix off → musique sur mesure → rendu → -14 LUFS → **contrôle du son** (échec si pas de piste audio, audio muet ou > 45 s).
+   Viser **25-35 s** au total ; si plus long, raccourcir les phrases `voice`.
+5. **Contrôler** une image par scène (fin de chaque scène, minutage dans `public/voice/<slug>/timing.json`) avec ffmpeg et la regarder : rien ne doit déborder.
+6. Livrer les MP4 un par un (SendUserFile) et lister les sources.
 
-Installation (1re fois) : `cd tiktok-enseigne && npm install`. Studio : `npm run dev` (génère l'audio). Audio seul : `npm run audio`.
+Installation (1re fois) : `cd tiktok-enseigne && npm install && npm run setup-voice` (Kokoro TTS + voix française `ff_siwis` depuis GitHub, ~120 Mo dans `.models/`).
+Studio : `npm run dev`. Étapes isolées : `npm run voice -- <slug>`, `node scripts/audio.mjs <slug>`, `npm run validate -- <slug>`.
 
 ## Règles imposées
 
 ### Stack & export
-- Remotion 4 + React + TypeScript. 1080x1920, 30 fps, 1350 frames, H.264 CRF 18, yuv420p.
+- Remotion 4 + React + TypeScript. 1080x1920, 30 fps, H.264 CRF 18, AAC 192 kb/s, durée = voix off (≤ 45 s).
 - Données séparées du code : `src/data/<slug>.json` (schéma : `src/types.ts`).
 
 ### Direction artistique (Éditorial / Infographie Pop) — tokens dans `src/theme.ts`
 - Fond crème `#F7F5F0` + grille éditoriale 60px légère + guides de colonnes.
-- Titres / gros chiffres : Montserrat 800-900 (fallback Plus Jakarta Sans). Étiquettes d'étapes : JetBrains Mono (polices locales `@fontsource`, pas de réseau au rendu).
+- Titres / gros chiffres : Montserrat 800-900 (fallback Plus Jakarta Sans). Étiquettes d'étapes : JetBrains Mono (polices locales `@fontsource`).
 - Cartes : bordure `2px solid #111111`, ombre `4px 4px 0px #111111`, angles droits.
 - Palette sémantique via `tone` : `succes` #16A34A (succès/leader), `tournant` #D97706, `crise` #DC2626 (crise/fermeture), `neutre` #111111.
 - Mettre 1 mot-clé du titre entre `**...**` → surlignage animé dans la couleur du tone.
 
 ### Safe zones TikTok (px)
-Haut 150 · bas 320 · droite 140 · gauche 60 → zone de contenu 880 px de large. Tout le contenu vit dedans (géré par `Scene.tsx`).
+Haut 150 · bas 320 · droite 140 · gauche 60 → zone de contenu 880 px de large. Géré par `Scene.tsx`.
 
-### Densité
-- Par scène : 1 titre + **1 à 2 blocs** (≤ 3 éléments visuels).
-- **≤ 12 mots** par bloc de texte (titre, légende, fait, étape, question). Viser 6-10.
-- Types de blocs : `stat` (chiffre animé, `suffix` ≤ 4 car. : `M€`, `Md€`, `%`), `fact`, `timeline` (2-3 étapes), `question`.
+### Densité & rythme
+- Par scène : 1 titre + **1 à 2 blocs** (≤ 3 éléments visuels). **≤ 12 mots** par texte à l'écran.
+- Types de blocs : `stat` (chiffre animé, `suffix` ≤ 4 car. : `M€`, `Md€`, `%`, `ans`), `fact`, `timeline` (2-3 étapes), `question`.
 - Une frise + un 2e bloc déclenchent automatiquement le mode compact.
-- Animations : `spring()` Remotion uniquement (entrées en glissé, cartes « pop », compteur, surlignage) ; pas de transitions agressives.
+- Rythme rapide : chaque élément apparaît **au moment où la voix le dit** (cues du minutage), springs nerveux (`SPRING`), compteur 0,8 s, légère poussée caméra, sortie en 5 frames.
 
-### Son (automatique, toujours présent)
-- Bande-son **originale générée par code** (`scripts/audio.mjs` → `public/audio/`, sans droits ni réseau) : musique 120 BPM calée sur les 5 scènes (montée avant chaque transition), ambiance `crise` (mineure) ou `domination` (majeure) selon `angle`.
-- Bruitages synchronisés dans les composants : whoosh (changement de scène), pop (carte, étape de frise), compteur + ding (chiffre), impact (chiffre de l'accroche), notification (question finale).
-- Volumes dans `AUDIO` (`src/theme.ts`) ; le rendu normalise à **-14 LUFS** (standard TikTok). `"music": false` dans le JSON coupe la musique (bruitages conservés), par ex. pour poser un son tendance dans TikTok.
-- Pas de voix off intégrée (pas de moteur TTS) : utiliser la voix de synthèse de TikTok, ou en ajouter une via `<Html5Audio>` si un fichier voix est fourni.
+### Voix off (obligatoire)
+- `voice` par scène : **1 phrase pour le titre + 1 phrase par bloc**, dans l'ordre (le validateur l'impose). ≤ 22 mots, viser 4-12.
+- Unités en toutes lettres (« millions d'euros », jamais « M€ ») ; les nombres en chiffres sont bien lus.
+- Accroche parlée ≤ 3-4 s. Dernière phrase : la question + « Dis-le en commentaire. »
+- Kokoro `ff_siwis`, vitesse 1,25, silences coupés, voix normalisée à -16 dB RMS (`scripts/voice.py`).
 
-### Structure narrative (45 s, fixe, `SCENE_TIMING`)
-| id | Temps | Contenu | tone conseillé |
+### Son (automatique)
+- Musique **originale générée par code** (`scripts/audio.mjs`, sans droits) : 128 BPM, arrangement calé sur les scènes de la voix, montée avant chaque transition ; mineure (`crise`/`fermeture`) ou majeure (`domination`). Volume 0,18 sous la voix (~11 dB d'écart).
+- Bruitages synchronisés : whoosh (scène), pop (carte, étape), compteur + ding (chiffre), impact (chiffre d'accroche), notification (question).
+- `"music": false` coupe la musique (voix + bruitages conservés), pour poser un son tendance dans TikTok.
+
+### Structure narrative (5 scènes, durée pilotée par la voix)
+| id | Durée cible | Contenu | tone conseillé |
 |---|---|---|---|
-| `hook` | 0-4 s | Accroche + **chiffre choc** (bloc `stat` obligatoire) | crise / succes |
-| `origine` | 4-14 s | Fondation, concept, ascension | succes |
-| `tournant` | 14-26 s | La décision stratégique qui change tout | tournant |
-| `denouement` | 26-38 s | Crise/fermeture **ou** domination actuelle (`angle`) | crise / succes |
-| `bilan` | 38-45 s | Bilan + **question ouverte** (bloc `question` obligatoire, avec « ? ») | neutre |
+| `hook` | 3-4 s | Accroche + **chiffre choc** (bloc `stat` obligatoire) | crise / succes |
+| `origine` | 5-7 s | Fondation, concept, ascension | succes |
+| `tournant` | 5-8 s | La décision stratégique qui change tout | tournant |
+| `denouement` | 5-8 s | Crise/fermeture **ou** domination actuelle (`angle`) | crise / succes |
+| `bilan` | 6-8 s | Bilan + **question ouverte** (bloc `question` obligatoire, avec « ? ») | neutre |
 
 `angle` : `crise` | `fermeture` | `domination`. Au moins une entrée dans `sources`.
+Sans voix off installée, repli automatique sur l'ancien minutage fixe de 45 s (`SCENE_TIMING`).
 
 ## Écriture
-- Ton éditorial, phrases nominales, chiffres arrondis et datés.
-- Accroche = tension (« Le roi du discount au tribunal »), pas de question dans le hook.
-- Question finale clivante mais ouverte (« X peut-il encore être sauvé ? »).
-- Le validateur (`scripts/validate.mjs`) refuse : ordre de scènes faux, > 2 blocs, > 12 mots, tone invalide, hook sans chiffre, bilan sans question, slug non enregistré, sources absentes.
+- Ton éditorial, phrases nominales et punchy, chiffres arrondis et datés.
+- Accroche = tension (« Le BHV rouvre… avec 120 millions de dettes »), pas de question dans le hook.
+- Question finale clivante mais ouverte (« Faut-il sauver le BHV ? »).
+- Le validateur refuse : ordre de scènes faux, > 2 blocs, > 12 mots à l'écran, voix mal découpée ou trop longue, symboles d'unités dans la voix, tone invalide, hook sans chiffre, bilan sans question, slug non enregistré, sources absentes.
 
 ## Fichiers clés
-`src/theme.ts` (tokens/timing/safe zones) · `src/types.ts` (schéma) · `src/scenes/Scene.tsx` (mise en page) · `src/components/*` (blocs) · `scripts/validate.mjs` · `scripts/audio.mjs` · `scripts/render.mjs` · `src/components/Sfx.tsx`.
-Exemple complet : `src/data/gifi.json`.
+`src/theme.ts` (tokens, safe zones, springs, volumes) · `src/types.ts` (schéma) · `src/timing.ts` · `src/scenes/Scene.tsx` · `src/components/*` · `scripts/voice.py` · `scripts/audio.mjs` · `scripts/validate.mjs` · `scripts/render.mjs`.
+Exemples : `src/data/bhv-marais.json`, `afibel.json`, `carrefour.json`, `gifi.json`.

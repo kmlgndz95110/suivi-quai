@@ -1,8 +1,9 @@
 import "./fonts";
 import { Composition } from "remotion";
 import { ENSEIGNES } from "./data";
-import { EnseigneVideo } from "./EnseigneVideo";
-import { TOTAL_SECONDS, VIDEO } from "./theme";
+import { EnseigneVideo, type EnseigneVideoProps } from "./EnseigneVideo";
+import { VIDEO } from "./theme";
+import { fallbackTiming, loadTiming } from "./timing";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -11,11 +12,18 @@ export const RemotionRoot: React.FC = () => (
         key={data.slug}
         id={data.slug}
         component={EnseigneVideo}
-        durationInFrames={TOTAL_SECONDS * VIDEO.fps}
+        durationInFrames={45 * VIDEO.fps}
         fps={VIDEO.fps}
         width={VIDEO.width}
         height={VIDEO.height}
-        defaultProps={{ data }}
+        defaultProps={{ data, timing: fallbackTiming(data), hasVoice: false } satisfies EnseigneVideoProps}
+        calculateMetadata={async ({ props }) => {
+          const { timing, hasVoice } = await loadTiming(props.data);
+          return {
+            durationInFrames: Math.ceil(timing.total * VIDEO.fps),
+            props: { ...props, timing, hasVoice },
+          };
+        }}
       />
     ))}
   </>

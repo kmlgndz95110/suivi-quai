@@ -1,0 +1,178 @@
+{
+  "slug": "bhv-marais",
+  "enseigne": "BHV Marais",
+  "angle": "crise",
+  "sources": [
+    {
+      "label": "France 3 Paris IDF — Réouverture du BHV Marais, offres de reprise (déc. 2026)",
+      "url": "https://france3-regions.franceinfo.fr/paris-ile-de-france/paris/bhv-marais-et-parly-2-reouverture-offres-de-reprise-quel-avenir-pour-les-deux-magasins-franciliens-3460715.html"
+    },
+    {
+      "label": "Quartz FR — Le BHV Marais rouvre le 5 décembre",
+      "url": "https://fr.qz.com/bhv-marais-rouvre-samedi-5-decembre-direction-salaries-120426"
+    },
+    {
+      "label": "Smaac — Avenir au tribunal le 18 décembre",
+      "url": "https://smaac.fr/lifestyle-loisirs-271279-bhv-marais-le-grand-magasin-rouvre-samedi-son-avenir-se-joue-au-tribunal-le-18-decembre"
+    },
+    {
+      "label": "Galeries Lafayette — Finalisation de la cession du BHV Marais à SGM (nov. 2023)",
+      "url": "https://static1.squarespace.com/static/5c9b3eafd74562d4deb03335/t/654df6799c77bd113b351d7b/1699608186166/Press+release+-+Galeries+Lafayette+group+finalises+the+sale+of+BHV+Marais+to+Groupe+SGM_Nov+2023.pdf"
+    },
+    {
+      "label": "LSA — Des grandes marques quittent le BHV",
+      "url": "https://www.lsa-conso.fr/dior-guerlain-paraboot-sandro-des-grandes-marques-quittent-le-bhv-et-pas-uniquement-a-cause-de-shein,463194"
+    },
+    {
+      "label": "Boursorama — BHV cédé, fin de la collaboration avec Shein",
+      "url": "https://www.boursorama.com/actualite-economique/actualites-amp/le-bhv-marais-cede-a-un-nouvel-exploitant-qui-va-arreter-la-collaboration-avec-shein-097bb25f792b79fe67ce5de114f2b291"
+    },
+    {
+      "label": "IADS — BHV: 170 years of history",
+      "url": "https://www.iads.org/member/articles-reports/iads-exclusive---bhv-170-years-of-history-and-an-uncertain-future-8148c"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "Dossier choc",
+      "title": "Le **BHV** rouvre… avec une dette géante",
+      "tone": "crise",
+      "blocks": [
+        {
+          "type": "stat",
+          "value": 120,
+          "suffix": "M€",
+          "caption": "de dettes, en redressement judiciaire"
+        }
+      ],
+      "voice": [
+        "Le BHV rouvre…",
+        "avec 120 millions d'euros de dettes."
+      ]
+    },
+    {
+      "id": "origine",
+      "label": "Origine",
+      "title": "1856 : naissance du **Bazar** de l'Hôtel de Ville",
+      "tone": "succes",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "L'adresse",
+          "text": "Rue de Rivoli, face à l'Hôtel de Ville de Paris"
+        },
+        {
+          "type": "stat",
+          "value": 170,
+          "suffix": "ans",
+          "caption": "d'histoire au cœur du Marais"
+        }
+      ],
+      "voice": [
+        "1856 : naissance du Bazar de l'Hôtel de Ville.",
+        "Rue de Rivoli, face à la mairie de Paris.",
+        "170 ans d'histoire."
+      ]
+    },
+    {
+      "id": "tournant",
+      "label": "Le tournant",
+      "title": "Le pari **Shein** qui fait scandale",
+      "tone": "tournant",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "year": "NOV. 2023",
+              "text": "Les Galeries Lafayette cèdent le BHV au groupe SGM",
+              "tone": "tournant"
+            },
+            {
+              "year": "NOV. 2025",
+              "text": "Shein s'installe au BHV : énorme polémique",
+              "tone": "crise"
+            },
+            {
+              "year": "2026",
+              "text": "Changement d'exploitant, fin du partenariat Shein",
+              "tone": "tournant"
+            }
+          ]
+        },
+        {
+          "type": "fact",
+          "tone": "crise",
+          "tag": "Hémorragie",
+          "text": "Dior, Guerlain, Sandro : des marques quittent le magasin"
+        }
+      ],
+      "voice": [
+        "Puis, le pari qui fait scandale.",
+        "2023, rachat par SGM. Fin 2025, Shein débarque. 2026, Shein repart.",
+        "Dior, Guerlain, Sandro quittent le magasin."
+      ]
+    },
+    {
+      "id": "denouement",
+      "label": "La crise",
+      "title": "**Redressement judiciaire**, rideau baissé un mois",
+      "tone": "crise",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "year": "2 NOV.",
+              "text": "Placement en redressement judiciaire",
+              "tone": "crise"
+            },
+            {
+              "year": "9 NOV.",
+              "text": "Le grand magasin ferme ses portes",
+              "tone": "crise"
+            },
+            {
+              "year": "5 DÉC.",
+              "text": "Réouverture pour Noël, en sursis",
+              "tone": "tournant"
+            }
+          ]
+        },
+        {
+          "type": "stat",
+          "value": 650,
+          "caption": "salariés suspendus aux offres de reprise"
+        }
+      ],
+      "voice": [
+        "Novembre 2026 : la chute.",
+        "Redressement judiciaire, un mois fermé, réouverture pour Noël.",
+        "650 salariés en sursis."
+      ]
+    },
+    {
+      "id": "bilan",
+      "label": "Bilan",
+      "title": "Verdict le **18 décembre** au tribunal",
+      "tone": "neutre",
+      "blocks": [
+        {
+          "type": "fact",
+          "tone": "crise",
+          "text": "Une offre ne garderait que 50 à 150 salariés"
+        },
+        {
+          "type": "question",
+          "text": "Faut-il sauver le BHV ? Ton avis"
+        }
+      ],
+      "voice": [
+        "Verdict le 18 décembre.",
+        "Une offre ne garderait que 50 à 150 salariés.",
+        "Faut-il sauver le BHV ? Dis-le en commentaire."
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Génère la bande-son originale (musique 45 s + bruitages) dans public/audio/.
 // 100 % synthétisée par code : pas de droits d'auteur, pas de réseau, déterministe.
-import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, existsSync, readFileSync, unlinkSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -131,18 +131,18 @@ function riser(len) {
   return b;
 }
 
-// ---------- musique : 120 BPM, 1 mesure = 2 s, sections calées sur SCENE_TIMING ----------
-const BPM = 120;
+// ---------- musique : 128 BPM, arrangement calé sur les scènes (minutage de la voix off) ----------
+const BPM = 128;
 const BEAT = 60 / BPM;
 const BAR = BEAT * 4;
-const SECTIONS = [
-  { name: "hook", from: 0, to: 4 },
-  { name: "origine", from: 4, to: 14 },
-  { name: "tournant", from: 14, to: 26 },
-  { name: "denouement", from: 26, to: 38 },
-  { name: "bilan", from: 38, to: 45 },
+const FALLBACK_SECTIONS = [
+  { id: "hook", start: 0, end: 4 },
+  { id: "origine", start: 4, end: 14 },
+  { id: "tournant", start: 14, end: 26 },
+  { id: "denouement", start: 26, end: 38 },
+  { id: "bilan", start: 38, end: 45 },
 ];
-// accords en MIDI (fondamentale grave + triade)
+// accords en MIDI (triades)
 const CH = {
   Am: [57, 60, 64], F: [53, 57, 60], C: [48, 52, 55], G: [55, 59, 62], Dm: [50, 53, 57], E: [52, 56, 59],
 };
@@ -163,60 +163,56 @@ const MOODS = {
   },
 };
 
-function music(mood) {
-  const total = 45;
+function music(mood, sections) {
+  const total = sections[sections.length - 1].end;
   const pad = buf(total), drums = buf(total), bass = buf(total), arp = buf(total), fx = buf(total);
   const K = kick(), H = hat(), C = clap();
+  const sectionAt = (t) => sections.find((s) => t >= s.start && t < s.end) ?? sections[sections.length - 1];
 
-  for (const s of SECTIONS) {
-    const prog = MOODS[mood][s.name];
-    const bars = Math.round((s.to - s.from) / BAR);
-    for (let bi = 0; bi < bars; bi++) {
-      const t0 = s.from + bi * BAR;
-      const len = Math.min(BAR, s.to - t0);
+  // pad : un accord par mesure, coupé aux changements de scène
+  for (const s of sections) {
+    const prog = MOODS[mood][s.id];
+    for (let t0 = s.start, bi = 0; t0 < s.end - 0.05; t0 += BAR, bi++) {
+      const len = Math.min(BAR, s.end - t0);
       const ch = CH[prog[bi % prog.length]];
-      const notes = [...ch.map((n) => n + 12)];
-      add(pad, padChord(notes, len + 0.05, s.name === "denouement" ? 0.6 : 1), t0);
-
-      for (let b8 = 0; b8 < 8; b8++) {
-        const t = t0 + b8 * (BEAT / 2);
-        if (t >= s.to) break;
-        const onBeat = b8 % 2 === 0;
-        const beatIdx = b8 / 2;
-        // batterie
-        if (s.name === "hook" && b8 === 0) add(drums, K, t, 1);
-        if (["origine", "tournant", "denouement"].includes(s.name)) {
-          if (onBeat) add(drums, K, t, 1);
-          if (!onBeat) add(drums, H, t, 0.35);
-          if (s.name === "denouement" && onBeat) add(drums, H, t, 0.15);
-          if (s.name !== "origine" && onBeat && (beatIdx === 1 || beatIdx === 3)) add(drums, C, t, s.name === "denouement" ? 0.55 : 0.3);
-        }
-        if (s.name === "bilan" && b8 === 0 && bi < 2) add(drums, K, t, 0.6);
-        // basse
-        if (["tournant", "denouement"].includes(s.name)) add(bass, bassNote(ch[0] - 12, BEAT / 2 - 0.02), t, onBeat ? 0.55 : 0.4);
-        // arpège
-        if (s.name !== "hook") {
-          const seq = [0, 1, 2, 1, 0, 2, 1, 2];
-          const n = ch[seq[b8]] + 24;
-          add(arp, pluck(n), t, s.name === "bilan" ? 0.18 : 0.26);
-        }
-      }
+      add(pad, padChord(ch.map((n) => n + 12), len + 0.05, s.id === "denouement" ? 0.6 : 1), t0);
     }
-    // montée avant chaque transition
-    if (s.name !== "bilan") add(fx, riser(1.6), s.to - 1.6, 0.2);
+    if (s.id !== "bilan" && s.end - s.start > 2) add(fx, riser(1.2), s.end - 1.2, 0.2);
   }
 
-  // sidechain (pompe) du pad et de la basse sur chaque temps quand la batterie joue
+  // rythmique sur grille globale de croches
+  for (let k = 0; k * (BEAT / 2) < total; k++) {
+    const t = k * (BEAT / 2);
+    const s = sectionAt(t);
+    const prog = MOODS[mood][s.id];
+    const bi = Math.floor((t - s.start) / BAR);
+    const ch = CH[prog[Math.max(0, bi) % prog.length]];
+    const b8 = k % 8;
+    const onBeat = b8 % 2 === 0;
+    const beatIdx = Math.floor(b8 / 2);
+    const full = ["origine", "tournant", "denouement"].includes(s.id);
+
+    if (s.id === "hook" && onBeat) add(drums, K, t, beatIdx === 0 ? 1 : 0.6);
+    if (full) {
+      if (onBeat) add(drums, K, t, 1);
+      add(drums, H, t, onBeat ? 0.15 : 0.35);
+      if (s.id !== "origine" && onBeat && (beatIdx === 1 || beatIdx === 3)) add(drums, C, t, s.id === "denouement" ? 0.5 : 0.3);
+    }
+    if (s.id === "bilan" && b8 === 0) add(drums, K, t, 0.5);
+    if (s.id !== "origine" && s.id !== "bilan") add(bass, bassNote(ch[0] - 12, BEAT / 2 - 0.02), t, onBeat ? 0.55 : 0.4);
+    const seq = [0, 1, 2, 1, 0, 2, 1, 2];
+    add(arp, pluck(ch[seq[b8]] + 24), t, s.id === "bilan" ? 0.15 : 0.22);
+  }
+
+  // sidechain (pompe) sur chaque temps
   const out = buf(total);
   for (let i = 0; i < out.length; i++) {
     const t = i / SR;
-    const inDrums = t >= 4 && t < 38;
     const ph = (t % BEAT) / BEAT;
-    const duck = inDrums ? 0.45 + 0.55 * Math.min(1, ph * 3) : 1;
+    const duck = 0.45 + 0.55 * Math.min(1, ph * 3);
     out[i] = pad[i] * duck + bass[i] * 0.5 * duck + drums[i] * 0.55 + arp[i] + fx[i];
   }
-  // fondu de sortie
-  const fade = 1.5 * SR;
+  const fade = Math.min(1.2, total / 4) * SR;
   for (let i = 0; i < fade; i++) out[out.length - 1 - i] *= i / fade;
   return out;
 }
@@ -286,11 +282,22 @@ function notif() {
   return b;
 }
 
-writeWav("music-crise.wav", music("crise"));
-writeWav("music-domination.wav", music("domination"));
+// Bruitages communs
 writeWav("whoosh.wav", whoosh());
 writeWav("pop.wav", pop());
-writeWav("counter-1100.wav", counter(1.1));
-writeWav("counter-1400.wav", counter(1.4));
+writeWav("counter.wav", counter(0.8));
 writeWav("impact.wav", impact());
 writeWav("notif.wav", notif());
+
+// Musique sur mesure : node scripts/audio.mjs <slug>
+const slug = process.argv.slice(2).find((a) => !a.startsWith("--"));
+if (slug) {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const data = JSON.parse(readFileSync(join(root, "src", "data", `${slug}.json`), "utf8"));
+  const timingPath = join(root, "public", "voice", slug, "timing.json");
+  const sections = existsSync(timingPath) ? JSON.parse(readFileSync(timingPath, "utf8")).scenes : FALLBACK_SECTIONS;
+  const mood = data.angle === "domination" ? "domination" : "crise";
+  const name = `music-${slug}.wav`;
+  if (existsSync(join(OUT, name))) unlinkSync(join(OUT, name)); // toujours régénérée : suit le minutage
+  writeWav(name, music(mood, sections));
+}

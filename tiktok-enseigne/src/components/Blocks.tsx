@@ -16,7 +16,7 @@ export const StatCard: React.FC<{ block: StatBlock; tone: Tone; delay: number; h
   const { fps } = useVideoConfig();
   const t = block.tone ?? tone;
   const color = toneColor(t);
-  const count = interpolate(frame - delay, [4, 4 + fps * (hero ? 1.1 : 1.4)], [0, block.value], {
+  const count = interpolate(frame - delay, [2, 2 + fps * 0.8], [0, block.value], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: (x) => 1 - Math.pow(1 - x, 3),
@@ -28,7 +28,7 @@ export const StatCard: React.FC<{ block: StatBlock; tone: Tone; delay: number; h
 
   return (
     <Card delay={delay}>
-      <Sfx name={hero ? "counterShort" : "counterLong"} at={delay + 4} />
+      <Sfx name="counter" at={delay + 2} />
       {hero ? <Sfx name="impact" at={delay} /> : null}
       <ToneTag text={TONE_TAG[t]} color={color} />
       <div
@@ -121,7 +121,7 @@ export const QuestionCard: React.FC<{ block: QuestionBlock; delay: number }> = (
   const bounce = Math.sin(((frame - delay) / 30) * Math.PI * 2) * 6;
   return (
     <Card delay={delay} background={COLORS.ink} style={{ boxShadow: `4px 4px 0px ${COLORS.tournant}` }}>
-      <Sfx name="notif" at={delay + 8} />
+      <Sfx name="notif" at={delay + 4} />
       <div style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 58, lineHeight: 1.12, color: COLORS.bg, letterSpacing: "-0.02em" }}>
         {block.text}
       </div>

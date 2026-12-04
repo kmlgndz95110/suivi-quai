@@ -12,6 +12,7 @@ const ORDER = ["hook", "origine", "tournant", "denouement", "bilan"];
 const TONES = ["succes", "tournant", "crise", "neutre"];
 const ANGLES = ["crise", "fermeture", "domination"];
 const MAX_WORDS = 12;
+const MAX_VOICE_WORDS = 22;
 
 const only = process.argv[2];
 const files = readdirSync(dataDir).filter((f) => f.endsWith(".json") && (!only || f === `${only}.json`));
@@ -62,6 +63,15 @@ for (const file of files) {
     text(`${w}.title`, s.title);
     tone(`${w}.tone`, s.tone, false);
     const blocks = s.blocks ?? [];
+    if (!Array.isArray(s.voice) || s.voice.length !== 1 + blocks.length) {
+      err(`${w}.voice : ${1 + blocks.length} phrase(s) attendue(s) (titre + 1 par bloc), reçu ${s.voice?.length ?? 0}`);
+    }
+    (s.voice ?? []).forEach((v, j) => {
+      const n = typeof v === "string" ? words(v) : 0;
+      if (!n) err(`${w}.voice[${j}] vide`);
+      if (n > MAX_VOICE_WORDS) err(`${w}.voice[${j}] : ${n} mots (max ${MAX_VOICE_WORDS}) → « ${v} »`);
+      if (/[€$%]|\bM€|\bMd€/.test(v)) err(`${w}.voice[${j}] : écrire les unités en toutes lettres (« millions d'euros », « pour cent »)`);
+    });
     if (blocks.length < 1 || blocks.length > 2) err(`${w} : 1 à 2 blocs (titre + blocs = 3 éléments max), reçu ${blocks.length}`);
     if (s.id === "hook" && !blocks.some((b) => b.type === "stat")) err(`${w} : l'accroche doit contenir un chiffre choc (bloc stat)`);
     if (s.id === "bilan" && !blocks.some((b) => b.type === "question")) err(`${w} : le bilan doit finir par une question (bloc question)`);

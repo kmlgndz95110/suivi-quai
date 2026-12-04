@@ -2,14 +2,29 @@
   "slug": "mon-enseigne",
   "enseigne": "Mon Enseigne",
   "angle": "fermeture",
-  "sources": [{ "label": "Média — titre de l'article", "url": "https://..." }],
+  "sources": [
+    {
+      "label": "Média — titre de l'article",
+      "url": "https://..."
+    }
+  ],
   "scenes": [
     {
       "id": "hook",
       "label": "Dossier choc",
       "title": "Accroche courte avec un **mot-clé**",
       "tone": "crise",
-      "blocks": [{ "type": "stat", "value": 300, "caption": "magasins fermés en un an" }]
+      "blocks": [
+        {
+          "type": "stat",
+          "value": 300,
+          "caption": "magasins fermés en un an"
+        }
+      ],
+      "voice": [
+        "Accroche parlée en moins de quatre secondes.",
+        "300 magasins fermés en un an."
+      ]
     },
     {
       "id": "origine",
@@ -17,8 +32,23 @@
       "title": "1984 : naissance de **l'enseigne**",
       "tone": "succes",
       "blocks": [
-        { "type": "fact", "tag": "Le concept", "text": "Le concept en une phrase courte" },
-        { "type": "stat", "value": 1.2, "decimals": 1, "suffix": "Md€", "caption": "de chiffre d'affaires au sommet" }
+        {
+          "type": "fact",
+          "tag": "Le concept",
+          "text": "Le concept en une phrase courte"
+        },
+        {
+          "type": "stat",
+          "value": 1.2,
+          "decimals": 1,
+          "suffix": "Md€",
+          "caption": "de chiffre d'affaires au sommet"
+        }
+      ],
+      "voice": [
+        "1984 : naissance de l'enseigne.",
+        "Le concept en une phrase.",
+        "1,2 milliard d'euros de chiffre d'affaires au sommet."
       ]
     },
     {
@@ -27,8 +57,21 @@
       "title": "2015 : le **pari** qui change tout",
       "tone": "tournant",
       "blocks": [
-        { "type": "fact", "text": "La décision stratégique en douze mots maximum" },
-        { "type": "stat", "value": 40, "suffix": "%", "caption": "de ventes perdues en trois ans" }
+        {
+          "type": "fact",
+          "text": "La décision stratégique en douze mots maximum"
+        },
+        {
+          "type": "stat",
+          "value": 40,
+          "suffix": "%",
+          "caption": "de ventes perdues en trois ans"
+        }
+      ],
+      "voice": [
+        "Puis, le pari qui change tout.",
+        "La décision stratégique, dite simplement.",
+        "40 pour cent de ventes perdues en trois ans."
       ]
     },
     {
@@ -40,12 +83,33 @@
         {
           "type": "timeline",
           "items": [
-            { "year": "2022", "text": "Premier plan social", "tone": "tournant" },
-            { "year": "2023", "text": "Redressement judiciaire", "tone": "crise" },
-            { "year": "2024", "text": "Liquidation, rideau baissé", "tone": "crise" }
+            {
+              "year": "2022",
+              "text": "Premier plan social",
+              "tone": "tournant"
+            },
+            {
+              "year": "2023",
+              "text": "Redressement judiciaire",
+              "tone": "crise"
+            },
+            {
+              "year": "2024",
+              "text": "Liquidation, rideau baissé",
+              "tone": "crise"
+            }
           ]
         },
-        { "type": "stat", "value": 2000, "caption": "salariés concernés" }
+        {
+          "type": "stat",
+          "value": 2000,
+          "caption": "salariés concernés"
+        }
+      ],
+      "voice": [
+        "2024 : liquidation judiciaire.",
+        "Plan social, redressement, puis liquidation.",
+        "2000 salariés concernés."
       ]
     },
     {
@@ -54,8 +118,20 @@
       "title": "40 ans d'histoire… et **après ?**",
       "tone": "neutre",
       "blocks": [
-        { "type": "fact", "tone": "tournant", "text": "La leçon à retenir en une phrase" },
-        { "type": "question", "text": "Tu y faisais tes courses ? Raconte" }
+        {
+          "type": "fact",
+          "tone": "tournant",
+          "text": "La leçon à retenir en une phrase"
+        },
+        {
+          "type": "question",
+          "text": "Tu y faisais tes courses ? Raconte"
+        }
+      ],
+      "voice": [
+        "40 ans d'histoire… et après ?",
+        "La leçon à retenir.",
+        "Tu y faisais tes courses ? Dis-le en commentaire."
       ]
     }
   ]

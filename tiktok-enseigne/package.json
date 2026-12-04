@@ -9,7 +9,9 @@
     "dev": "remotion studio",
     "validate": "node scripts/validate.mjs",
     "render": "node scripts/render.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "setup-voice": "bash scripts/setup-voice.sh",
+    "voice": "python3 scripts/voice.py"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "5.3.0",

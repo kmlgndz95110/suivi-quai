@@ -1,0 +1,146 @@
+{
+  "slug": "carrefour",
+  "enseigne": "Carrefour",
+  "angle": "domination",
+  "sources": [
+    {
+      "label": "Boursorama — Carrefour annonce racheter Codifrance (19/10/2026)",
+      "url": "https://www.boursorama.com/bourse/actualites-amp/carrefour-annonce-racheter-codifrance-specialiste-de-la-distribution-de-proximite-854634c74c0ee8773e554199ae1548e5"
+    },
+    {
+      "label": "RTBF — Carrefour offre 152 M€ à Colruyt",
+      "url": "https://www.rtbf.be/article/carrefour-offre-152-millions-d-euros-a-colruyt-pour-le-rachat-de-ses-activites-en-france-11802423"
+    },
+    {
+      "label": "Rayon Boissons — Carrefour se renforce sur la proximité",
+      "url": "https://www.rayon-boissons.com/distribution/carrefour-fait-l-acquisition-de-codifrance-et-se-renforce-sur-la-proximite"
+    },
+    {
+      "label": "Ecommerce Mag — Carrefour rachète Codifrance",
+      "url": "https://www.ecommercemag.fr/retail-1220/strategie-retail-2163/carrefour-rachete-codifrance-pour-152-millions-deuros-60338/amp"
+    },
+    {
+      "label": "SAD Marketing — Palmarès ouvertures/fermetures 2026",
+      "url": "https://sad-marketing.com/fr/enseignes/ouvertures-fermetures"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "Dossier choc",
+      "title": "Carrefour s'offre un **géant** discret",
+      "tone": "succes",
+      "blocks": [
+        {
+          "type": "stat",
+          "value": 152,
+          "suffix": "M€",
+          "caption": "pour racheter Codifrance au belge Colruyt"
+        }
+      ],
+      "voice": [
+        "Carrefour s'offre un géant discret.",
+        "152 millions d'euros pour Codifrance."
+      ]
+    },
+    {
+      "id": "origine",
+      "label": "Origine",
+      "title": "1959 : naissance de **Carrefour**",
+      "tone": "succes",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "1963",
+          "text": "Premier hypermarché de France, à Sainte-Geneviève-des-Bois"
+        }
+      ],
+      "voice": [
+        "1959 : naissance de Carrefour.",
+        "1963 : premier hypermarché de France."
+      ]
+    },
+    {
+      "id": "tournant",
+      "label": "Le tournant",
+      "title": "Le roi de l'hyper mise sur la **proximité**",
+      "tone": "tournant",
+      "blocks": [
+        {
+          "type": "stat",
+          "value": 313,
+          "tone": "succes",
+          "caption": "Carrefour City ouverts entre août 2025 et juillet 2026"
+        },
+        {
+          "type": "fact",
+          "tone": "succes",
+          "tag": "N°2 du palmarès",
+          "text": "Carrefour Express suit avec 216 ouvertures"
+        }
+      ],
+      "voice": [
+        "Puis le roi de l'hyper mise sur la proximité.",
+        "313 Carrefour City ouverts en un an, numéro un en France.",
+        "Plus 216 Carrefour Express."
+      ]
+    },
+    {
+      "id": "denouement",
+      "label": "La domination",
+      "title": "Octobre 2026 : Carrefour rachète **Codifrance**",
+      "tone": "succes",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "year": "19 OCT. 2026",
+              "text": "Offre ferme de 152 M€ à Colruyt",
+              "tone": "succes"
+            },
+            {
+              "year": "2027",
+              "text": "Finalisation, si l'Autorité de la concurrence valide",
+              "tone": "tournant"
+            }
+          ]
+        },
+        {
+          "type": "stat",
+          "value": 310,
+          "suffix": "M€",
+          "caption": "de chiffre d'affaires pour Codifrance (2025-2026)"
+        }
+      ],
+      "voice": [
+        "Octobre 2026 : le grand coup.",
+        "Offre ferme à Colruyt, feu vert attendu en 2027.",
+        "Codifrance pèse 310 millions d'euros de chiffre d'affaires."
+      ]
+    },
+    {
+      "id": "bilan",
+      "label": "Bilan",
+      "title": "Le commerce de quartier, c'est **Carrefour**",
+      "tone": "neutre",
+      "blocks": [
+        {
+          "type": "fact",
+          "tone": "succes",
+          "tag": "Objectif affiché",
+          "text": "Consolider son leadership dans la proximité"
+        },
+        {
+          "type": "question",
+          "text": "Ton magasin de quartier, c'est un Carrefour ?"
+        }
+      ],
+      "voice": [
+        "Carrefour verrouille le commerce de quartier.",
+        "Objectif : consolider son leadership.",
+        "Ton magasin de quartier, c'est un Carrefour ? Dis-le en commentaire."
+      ]
+    }
+  ]
+}

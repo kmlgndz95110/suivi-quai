@@ -6,7 +6,7 @@ export const VIDEO = { width: 1080, height: 1920, fps: 30 } as const;
 export const SAFE = { top: 150, bottom: 320, left: 60, right: 140 } as const;
 export const CONTENT_WIDTH = VIDEO.width - SAFE.left - SAFE.right; // 880
 
-/** Structure narrative standard : 45 s. */
+/** Minutage de secours (sans voix off). Avec voix off, la durée suit la voix (≤ 45 s). */
 export const SCENE_TIMING: Record<SceneId, { from: number; to: number }> = {
   hook: { from: 0, to: 4 },
   origine: { from: 4, to: 14 },
@@ -50,25 +50,24 @@ export const CARD = {
   radius: 0,
 } as const;
 
+/** Animations nerveuses, rythme TikTok. */
 export const SPRING = {
-  smooth: { damping: 200 },
-  pop: { damping: 14, stiffness: 160, mass: 0.8 },
+  smooth: { damping: 26, stiffness: 260, mass: 0.6 },
+  pop: { damping: 12, stiffness: 260, mass: 0.6 },
 } as const;
+
+export const MAX_SECONDS = 45;
 
 /** Bande-son générée par scripts/audio.mjs (public/audio). Volumes 0-1. */
 export const AUDIO = {
-  music: {
-    crise: "audio/music-crise.wav",
-    fermeture: "audio/music-crise.wav",
-    domination: "audio/music-domination.wav",
-    volume: 0.42,
-  },
+  /** Musique générée par enseigne : audio/music-<slug>.wav. Volume bas sous la voix. */
+  music: { volume: 0.18, volumeNoVoice: 0.42 },
+  voice: { volume: 1 },
   sfx: {
-    whoosh: { file: "audio/whoosh.wav", volume: 0.55 },
-    pop: { file: "audio/pop.wav", volume: 0.45 },
-    counterShort: { file: "audio/counter-1100.wav", volume: 0.6 },
-    counterLong: { file: "audio/counter-1400.wav", volume: 0.6 },
-    impact: { file: "audio/impact.wav", volume: 0.9 },
-    notif: { file: "audio/notif.wav", volume: 0.7 },
+    whoosh: { file: "audio/whoosh.wav", volume: 0.5 },
+    pop: { file: "audio/pop.wav", volume: 0.4 },
+    counter: { file: "audio/counter.wav", volume: 0.5 },
+    impact: { file: "audio/impact.wav", volume: 0.8 },
+    notif: { file: "audio/notif.wav", volume: 0.55 },
   },
 } as const;

@@ -1,0 +1,157 @@
+{
+  "slug": "afibel",
+  "enseigne": "Afibel",
+  "angle": "fermeture",
+  "sources": [
+    {
+      "label": "ICI Hauts-de-France — Afibel placée en liquidation judiciaire",
+      "url": "https://www.ici.fr/hauts-de-france/nord-59/villeneuve-d-ascq/afibel-la-societe-de-vente-a-distance-nordiste-placee-en-liquidation-judiciaire-3114388"
+    },
+    {
+      "label": "La Clé Publique — Afibel ferme après 72 ans d'histoire",
+      "url": "https://laclepublique.fr/nord/articles/2026/2026-11-05-afibel-liquidation-judiciaire/"
+    },
+    {
+      "label": "Kohen Avocats — Conversion en liquidation, BODACC",
+      "url": "https://kohenavocats.fr/2026/11/17/afibel-liquidation-judiciaire-declaration-creance-fournisseurs-conversion/"
+    },
+    {
+      "label": "Entreprisma — Afibel en liquidation : commandes, salariés",
+      "url": "https://entreprisma.fr/actualites/entreprises/article/finance-modeles-economiques/afibel-en-liquidation-judiciaire-pourquoi-l-enseigne-historique-disparait-apres"
+    },
+    {
+      "label": "France Reprises — Fiche Afibel",
+      "url": "https://www.francereprises.com/vigie/entreprise/314360041"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "Dossier choc",
+      "title": "Le catalogue des seniors **liquidé**",
+      "tone": "crise",
+      "blocks": [
+        {
+          "type": "stat",
+          "value": 53.6,
+          "decimals": 1,
+          "suffix": "M€",
+          "caption": "de chiffre d'affaires en 2024… et pourtant"
+        }
+      ],
+      "voice": [
+        "Le catalogue des seniors est liquidé.",
+        "Malgré 54 millions d'euros de chiffre d'affaires."
+      ]
+    },
+    {
+      "id": "origine",
+      "label": "Origine",
+      "title": "Né dans le **Nord**, roi de la vente par correspondance",
+      "tone": "succes",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "La cible",
+          "text": "Seniors et grandes tailles, commande sur catalogue"
+        },
+        {
+          "type": "stat",
+          "value": 72,
+          "suffix": "ans",
+          "caption": "d'histoire, siège à Villeneuve-d'Ascq"
+        }
+      ],
+      "voice": [
+        "Afibel naît dans le Nord, dans la vente par correspondance.",
+        "Cible : seniors et grandes tailles.",
+        "72 ans d'histoire."
+      ]
+    },
+    {
+      "id": "tournant",
+      "label": "Le tournant",
+      "title": "Le **catalogue** papier face au numérique",
+      "tone": "tournant",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "Le piège",
+          "text": "La vente à distance s'érode, la mode change de modèle"
+        },
+        {
+          "type": "fact",
+          "tone": "crise",
+          "tag": "Mars 2026",
+          "text": "Déficit et trésorerie à sec : redressement judiciaire"
+        }
+      ],
+      "voice": [
+        "Mais le catalogue papier vieillit.",
+        "La vente à distance s'érode.",
+        "Mars 2026 : redressement judiciaire."
+      ]
+    },
+    {
+      "id": "denouement",
+      "label": "La fermeture",
+      "title": "**Liquidation judiciaire** le 4 novembre",
+      "tone": "crise",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "year": "MARS 2026",
+              "text": "Redressement judiciaire ouvert",
+              "tone": "tournant"
+            },
+            {
+              "year": "4 NOV. 2026",
+              "text": "Conversion en liquidation, tribunal de Lille",
+              "tone": "crise"
+            },
+            {
+              "year": "AUJOURD'HUI",
+              "text": "Le site ne prend plus de commandes",
+              "tone": "crise"
+            }
+          ]
+        },
+        {
+          "type": "stat",
+          "value": 100,
+          "caption": "salariés recensés lors de l'appel à repreneurs"
+        }
+      ],
+      "voice": [
+        "4 novembre : liquidation judiciaire.",
+        "Le site ne prend plus aucune commande.",
+        "Une centaine de salariés touchés."
+      ]
+    },
+    {
+      "id": "bilan",
+      "label": "Bilan",
+      "title": "Une enseigne **historique** de plus disparaît",
+      "tone": "neutre",
+      "blocks": [
+        {
+          "type": "fact",
+          "tone": "tournant",
+          "tag": "Info pratique",
+          "text": "Commande en cours ? C'est le liquidateur qui gère"
+        },
+        {
+          "type": "question",
+          "text": "Ta famille commandait chez Afibel ? Raconte"
+        }
+      ],
+      "voice": [
+        "Encore une enseigne historique qui tombe.",
+        "Une commande en cours ? Voyez le liquidateur.",
+        "Ta famille commandait chez Afibel ? Dis-le en commentaire."
+      ]
+    }
+  ]
+}
