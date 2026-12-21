@@ -1,3 +1,5 @@
 node_modules/
 .cache/
 output/*.tmp.mp4
+# Master CRF 16 : dépasse la limite GitHub de 100 Mo
+output/suez_premium_tiktok.mp4
