@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "id": "suez",
+    "title": "Ever Given & effet coup de fouet",
+    "kicker": "SUEZ 2021 · EFFET COUP DE FOUET",
+    "footnote": "Indices illustratifs · 9,6 Md$/j : estimation Lloyd’s List",
+    "durationSec": 55,
+    "fps": 60,
+    "voiceover": "script/voiceover.txt",
+    "subtitles": "assets/subtitles.srt"
+  },
+  "series": {
+    "primary": { "key": "stock_tension", "label": "Tension logistique" },
+    "secondary": { "key": "cash_index", "label": "Santé trésorerie" }
+  },
+  "chart": {
+    "from": 9.2,
+    "domain": [-80, 110],
+    "ticks": [100, 50, 0, -50],
+    "thresholdLabel": "SOUS 0 : ZONE CRITIQUE",
+    "camera": { "focusStage": 3, "zoom": 1.06 }
+  },
+  "stages": [
+    { "period": "J0", "axis": "J0", "title": "Échouage", "stock_tension": 35, "cash_index": 75, "tag": "9,6 Md$/j freinés", "at": 9.6 },
+    { "period": "J+6", "axis": "J+6", "title": "File d’attente", "stock_tension": 68, "cash_index": 45, "tag": "+350 navires bloqués", "at": 15, "travel": 2.4 },
+    { "period": "J+18", "axis": "J+18", "title": "Ruptures usines", "stock_tension": 85, "cash_index": 12, "tag": "Flux tendu cassé", "at": 19.8, "travel": 2.4 },
+    { "period": "+2 mois", "axis": "+2 mois", "title": "Bullwhip effect", "stock_tension": 96, "cash_index": -35, "tag": "Sur-commandes panique", "at": 36.8, "travel": 3.2 },
+    { "period": "+6 mois", "axis": "+6 mois", "title": "Saturation ports", "stock_tension": 92, "cash_index": -68, "tag": "Surestaries & BFR gelé", "at": 41, "travel": 2.4 },
+    { "period": "+12 mois", "axis": "+12 mois", "title": "Rééquilibrage", "stock_tension": 55, "cash_index": -18, "tag": "Déstockage forcé", "at": 48, "travel": 2.4 }
+  ],
+  "annotations": [
+    { "label": "9,6 Md$/j gelés", "series": "primary", "u": 0, "labelU": 0.16, "labelValue": 8, "from": "top", "at": 10.6 },
+    { "label": "Double commandes", "series": "primary", "u": 2.62, "labelU": 1.1, "labelValue": 53, "from": "top", "arrowDx": 190, "at": 36 },
+    { "label": "BFR aspiré", "series": "secondary", "u": 3.42, "labelU": 2.35, "labelValue": -62, "from": "right", "at": 41.6 }
+  ],
+  "scenes": {
+    "intro": {
+      "type": "canal",
+      "to": 9.4,
+      "headlines": [
+        { "at": 0, "lines": [{ "text": "6 jours bloqué." }, { "text": "1 an à sec.", "accent": "danger", "at": 2 }] },
+        { "at": 5, "lines": [{ "text": "Ever Given" }, { "text": "Canal de Suez · mars 2021", "small": true, "at": 5.3 }] }
+      ],
+      "callout": { "text": "400 m", "at": 5.6 }
+    },
+    "cascade": {
+      "from": 23.2,
+      "to": 33.2,
+      "title": "L’effet coup de fouet",
+      "subtitle": "Exemple : une même demande, amplifiée",
+      "unit": "commandés",
+      "levels": [
+        { "label": "Client", "value": 10, "at": 25 },
+        { "label": "Magasin", "value": 20, "at": 26.5 },
+        { "label": "Usine", "value": 40, "at": 28 }
+      ]
+    },
+    "outro": {
+      "from": 50.2,
+      "lines": [
+        { "text": "Ce n’est pas la crise", "at": 51 },
+        { "text": "qui vous tue.", "at": 51.6 },
+        { "text": "C’est votre réaction.", "at": 53, "accent": "tension" }
+      ]
+    }
+  }
+}
