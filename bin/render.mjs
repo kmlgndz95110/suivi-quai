@@ -7,7 +7,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
-import { buildSrt } from "./build-srt.mjs";
+import { srtFor } from "./build-srt.mjs";
 
 process.chdir(path.join(import.meta.dirname, ".."));
 const { values: o } = parseArgs({ options: {
@@ -29,10 +29,11 @@ stages.forEach((s, i) => {
   if (!Number.isFinite(s.at) || (i && s.at <= stages[i - 1].at)) die(`stages[${i}].at doit être croissant`);
 });
 if (!stages[data.chart.camera.focusStage]) die("chart.camera.focusStage hors limites");
+o.audio ??= meta.audio && fs.existsSync(meta.audio) ? meta.audio : undefined;
 if (o.audio && !fs.existsSync(o.audio)) die(`audio introuvable : ${o.audio}`);
 
 // Le SRT est créé s'il manque ; sinon on respecte les retouches manuelles.
-if (!fs.existsSync(meta.subtitles)) fs.writeFileSync(meta.subtitles, buildSrt(fs.readFileSync(meta.voiceover, "utf8"), meta.durationSec));
+if (!fs.existsSync(meta.subtitles)) fs.writeFileSync(meta.subtitles, srtFor(meta));
 const sec = (s) => { const [h, m, r] = s.trim().replace(",", ".").split(":").map(Number); return h * 3600 + m * 60 + r; };
 const cues = fs.readFileSync(meta.subtitles, "utf8").replace(/\r/g, "").trim().split(/\n\s*\n/).map((b) => {
   const l = b.split("\n"), [a, z] = l[1].split("-->");

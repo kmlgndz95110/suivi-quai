@@ -30,36 +30,43 @@ const chunk = (words) => {
   return out;
 };
 
-export const buildSrt = (text, durationSec) => {
-  const segs = [...text.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]([\s\S]*?)(?=\[\d+:\d|$)/g)].map((m) => ({ start: +m[1] * 60 + +m[2], body: m[3] }));
-  if (!segs.length) throw new Error("voix-off : aucun repère [mm:ss] trouvé");
+/** Répartit un texte entre `start` et `end` (ou à vitesse max `cap` s/unité). */
+const spread = (body, start, end, cap = Infinity) => {
+  // Espaces insécables avant la ponctuation double : « leçon ? » reste un seul mot.
+  const words = body.replace(/\s+([:?!;])/g, "\u00a0$1").trim().split(/[ \n\t]+/);
+  const sum = (ws) => ws.reduce((a, w) => a + weight(w), 0);
+  const k = Math.min((end - start) / sum(words), cap);
   const cues = [];
-  segs.forEach((s, i) => {
-    const pause = [...s.body.matchAll(/\[PAUSE\s+([\d.]+)s\]/g)].reduce((a, m) => a + +m[1], 0);
-    // Espaces insécables avant la ponctuation double : « leçon ? » reste un seul mot.
-    const body = s.body.replace(/\[PAUSE[^\]]*\]/g, " ").replace(/\s+([:?!;])/g, "\u00a0$1").trim();
-    const words = body.split(/[ \n\t]+/);
-    const total = words.reduce((a, w) => a + weight(w), 0);
-    const avail = (segs[i + 1]?.start ?? durationSec - 0.5) - s.start - pause;
-    const k = Math.min(avail / total, 0.075); // ne ralentit pas artificiellement un segment court
-    let t = s.start, sentence = [];
-    const flush = () => {
-      for (const c of chunk(sentence)) {
-        const d = c.reduce((a, w) => a + weight(w), 0) * k;
-        cues.push({ start: t, end: t + d, text: c.join(" ") });
-        t += d;
-      }
-      sentence = [];
-    };
-    for (const w of words) { sentence.push(w); if (/[.?!:]$/.test(w)) flush(); }
-    if (sentence.length) flush();
+  let t = start, sentence = [];
+  words.forEach((w, i) => {
+    sentence.push(w);
+    if (!/[.?!:]$/.test(w) && i < words.length - 1) return;
+    for (const c of chunk(sentence)) { const d = sum(c) * k; cues.push({ start: t, end: t + d, text: c.join(" ") }); t += d; }
+    sentence = [];
   });
+  return cues;
+};
+
+/** `timing` = phrases réellement mesurées sur la voix ; sinon estimation depuis les repères. */
+export const buildSrt = (text, durationSec, timing) => {
+  let cues;
+  if (timing) cues = timing.flatMap((s) => spread(s.text, s.start, s.end));
+  else {
+    const segs = [...text.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]([\s\S]*?)(?=\[\d+:\d|$)/g)].map((m) => ({ start: +m[1] * 60 + +m[2], body: m[3] }));
+    if (!segs.length) throw new Error("voix-off : aucun repère [mm:ss] trouvé");
+    cues = segs.flatMap((s, i) => {
+      const pause = [...s.body.matchAll(/\[PAUSE\s+([\d.]+)s\]/g)].reduce((a, m) => a + +m[1], 0);
+      return spread(s.body.replace(/\[PAUSE[^\]]*\]/g, " "), s.start, (segs[i + 1]?.start ?? durationSec - 0.5) - pause, 0.075);
+    });
+  }
   return cues.map((c, i) => `${i + 1}\n${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}\n`).join("\n");
 };
+export const srtFor = (meta) => buildSrt(fs.readFileSync(meta.voiceover, "utf8"), meta.durationSec,
+  meta.timing && fs.existsSync(meta.timing) ? JSON.parse(fs.readFileSync(meta.timing, "utf8")) : undefined);
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { meta } = JSON.parse(fs.readFileSync(process.argv[2] ?? "data/suez_timeline.json", "utf8"));
-  const srt = buildSrt(fs.readFileSync(meta.voiceover, "utf8"), meta.durationSec);
+  const srt = srtFor(meta);
   fs.writeFileSync(meta.subtitles, srt);
   console.log(`✓ ${meta.subtitles} (${srt.match(/-->/g).length} blocs)`);
 }

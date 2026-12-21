@@ -7,6 +7,7 @@
     "preview": "node bin/render.mjs --still peak",
     "check": "node bin/render.mjs --check",
     "subtitles": "node bin/build-srt.mjs",
+    "voiceover": "python3 bin/voiceover.py",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

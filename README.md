@@ -15,7 +15,8 @@ npm run render -- --data data/suez_timeline.json   # → output/<meta.id>_premiu
 | `npm run preview` | image de contrôle au pic → `output/preview_peak.png` |
 | `npm run check` | vérifie les zones safe TikTok, une image toutes les 0,7 s |
 | `npm run subtitles -- data/x.json` | régénère le SRT depuis la voix-off (écrase les retouches) |
-| `npm run render -- --audio voix.mp3` | ajoute la voix-off au MP4 |
+| `npm run voiceover -- data/x.json` | génère la voix-off en local (Kokoro, gratuit ; `pip install kokoro-onnx soundfile`), puis relancer `subtitles` |
+| `npm run render -- --audio voix.mp3` | remplace la voix de `meta.audio` par une autre |
 | `npm run render -- --still 12.5,37 --guides` | images à la seconde voulue, cadre safe visible (`.cache/`) |
 
 ## JSON
@@ -25,4 +26,4 @@ npm run render -- --data data/suez_timeline.json   # → output/<meta.id>_premiu
 - `scenes.intro.type` : `canal` (Suez) ou `title` (générique). `scenes.cascade` est optionnelle.
 - Le flash rouge se cale seul sur le passage de la 2ᵉ courbe sous 0.
 
-Les indices sont illustratifs. Les temps des sous-titres sont estimés depuis les repères `[mm:ss]` : à recaler sur la voix réelle.
+Les indices sont illustratifs. Avec `meta.timing`, les sous-titres suivent la durée réelle de chaque phrase ; sinon ils sont estimés depuis les repères `[mm:ss]`.
